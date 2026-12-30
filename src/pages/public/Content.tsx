@@ -21,7 +21,7 @@ export function Blog() {
   useSeo({ title: 'Blog – Price Guides & Hiring Tips for Pakistan', description: 'Logo design prices, website costs, social media packages and safe hiring tips for Pakistani businesses.', path: '/blog' });
   return (
     <div className="mx-auto max-w-6xl px-4 py-14 sm:px-6">
-      <SectionTitle eyebrow="HN Blog" title="Price guides & hiring tips for Pakistan" sub="Honest numbers in PKR so you know what to pay before you hire." />
+      <SectionTitle eyebrow="HN Creative Blog" title="Price guides & hiring tips for Pakistan" sub="Honest numbers in PKR so you know what to pay before you hire." />
       <div className="mt-12 grid gap-6 md:grid-cols-2">
         {POSTS.map((p, i) => (
           <Link key={p.slug} to={`/blog/${p.slug}`} className={cn('group', i === 0 && 'md:col-span-2')}>
@@ -54,7 +54,7 @@ export function BlogPostPage() {
     <article className="mx-auto max-w-3xl px-4 py-14 sm:px-6">
       <nav className="text-sm text-muted"><Link to="/blog" className="hover:text-brand">Blog</Link> / {post.tag}</nav>
       <h1 className="mt-3 font-heading text-3xl font-bold leading-tight text-navy dark:text-white sm:text-4xl">{post.title}</h1>
-      <p className="mt-3 flex items-center gap-3 text-sm text-muted"><span>{date(post.date)}</span><span>·</span><span>{post.readMins} min read</span><span>·</span><span>HN Creative Agency</span></p>
+      <p className="mt-3 flex items-center gap-3 text-sm text-muted"><span>{date(post.date)}</span><span>·</span><span>{post.readMins} min read</span><span>·</span><span>HN Creative</span></p>
       <div className="mt-8 space-y-6 leading-relaxed text-navy/85 dark:text-slate-300">
         {post.sections.map((sec, i) => (
           <section key={i} className="space-y-3">
@@ -76,7 +76,7 @@ export function BlogPostPage() {
       {svc && (
         <Card className="mt-10 flex flex-col gap-4 p-6 sm:flex-row sm:items-center">
           <CategoryIcon name={svc.icon} className="h-10 w-10 text-brand" />
-          <div className="flex-1"><p className="font-heading font-semibold">Hire for {svc.name.toLowerCase()} on HN</p><p className="text-sm text-muted">Packages from {money(svc.tiers[0].price)} · payment protected · money-back guarantee</p></div>
+          <div className="flex-1"><p className="font-heading font-semibold">Hire for {svc.name.toLowerCase()} on HN Creative</p><p className="text-sm text-muted">Packages from {money(svc.tiers[0].price)} · payment protected · money-back guarantee</p></div>
           <ButtonLink to={`/services/${svc.slug}`}>See packages</ButtonLink>
         </Card>
       )}
@@ -205,7 +205,7 @@ export function ServicePage() {
       </section>
       <section className="mx-auto max-w-6xl px-4 py-12 sm:px-6">
         <h2 className="font-heading text-2xl font-semibold">Price guide</h2>
-        <p className="mt-1 mb-6 text-sm text-muted">Typical HN packages. {svc.marketNote}</p>
+        <p className="mt-1 mb-6 text-sm text-muted">Typical HN Creative packages. {svc.marketNote}</p>
         <TierGrid tiers={svc.tiers} monthly={svc.monthly} />
       </section>
       <section className="mx-auto max-w-6xl px-4 py-6 sm:px-6">
@@ -239,7 +239,7 @@ export function ServicePage() {
 
 /* ------------------------------ Managed projects ------------------------------ */
 export function ManagedProjects() {
-  useSeo({ title: 'Managed Projects – HN Runs Your Project End-to-End', description: 'An HN project manager coordinates designers, developers and marketers for you, with a single PKR quote and a quality guarantee.', path: '/managed-projects' });
+  useSeo({ title: 'Managed Projects – HN Creative Runs Your Project End-to-End', description: 'An HN Creative Agency project manager coordinates designers, developers and marketers for you, with a single PKR quote and a quality guarantee.', path: '/managed-projects' });
   return (
     <div>
       <section className="bg-navy text-white dark:bg-navy-950">
@@ -247,9 +247,9 @@ export function ManagedProjects() {
           <div>
             <span className="rounded-full bg-white/10 px-3 py-1 text-xs font-semibold text-brand-200">Managed project</span>
             <h1 className="mt-5 font-heading text-4xl font-bold sm:text-5xl">One project manager. One price. Guaranteed quality.</h1>
-            <p className="mt-5 text-lg text-slate-300">Bigger projects need more than one freelancer. An HN project manager plans the work, picks the right people from our agency team and the marketplace, checks every delivery, and keeps you updated on WhatsApp.</p>
+            <p className="mt-5 text-lg text-slate-300">Bigger projects need more than one freelancer. An HN Creative Agency project manager plans the work, picks the right people from our agency team and the marketplace, checks every delivery, and keeps you updated on WhatsApp.</p>
             <ul className="mt-8 grid gap-3 sm:grid-cols-2">
-              {[[ClipboardList, 'Written scope and timeline before you pay'], [Users, 'Designers, developers & marketers coordinated for you'], [MessagesSquare, 'Weekly updates in Urdu or English'], [ShieldCheck, 'Quality checked by HN — or your money back']].map(([I, t]) => {
+              {[[ClipboardList, 'Written scope and timeline before you pay'], [Users, 'Designers, developers & marketers coordinated for you'], [MessagesSquare, 'Weekly updates in Urdu or English'], [ShieldCheck, 'Quality checked by HN Creative — or your money back']].map(([I, t]) => {
                 const Icon = I as typeof Users;
                 return <li key={t as string} className="flex items-start gap-3 rounded-2xl bg-white/5 p-4 text-sm"><Icon className="mt-0.5 h-5 w-5 shrink-0 text-brand-300" />{t as string}</li>;
               })}

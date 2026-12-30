@@ -123,7 +123,7 @@ export default function Checkout() {
                 </div>
                 <Button size="lg" loading={paying} onClick={payOnline}><Lock className="h-4 w-4" />Pay {money(o.total_amount)}</Button>
               </div>
-              <p className="mt-3 text-xs text-muted">You’ll complete payment on our payment partner’s secure page. HN never sees your card number or PIN.</p>
+              <p className="mt-3 text-xs text-muted">You’ll complete payment on our payment partner’s secure page. HN Creative never sees your card number or PIN.</p>
             </Card>
           )}
           <Card className="p-6">

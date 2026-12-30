@@ -255,7 +255,7 @@ export function LegacyImg({ src, alt, className, fallback }: { src: string; alt:
   const [i, setI] = useState(0);
   const [failed, setFailed] = useState(false);
   if (failed && fallback) return <>{fallback}</>;
-  const url = i < chain.length ? chain[i] : PLACEHOLDER(alt || 'HN Creative Agency');
+  const url = i < chain.length ? chain[i] : PLACEHOLDER(alt || 'HN Creative');
   return <img src={url} alt={alt} className={className} loading="lazy" decoding="async"
     onError={() => {
       if (i < chain.length - 1) setI(i + 1);

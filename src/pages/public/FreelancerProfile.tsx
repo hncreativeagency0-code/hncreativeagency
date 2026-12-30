@@ -94,7 +94,7 @@ export default function FreelancerProfile() {
   const pp = data?.p;
   useSeo(pp ? {
     title: `${pp.full_name} – ${pp.title || 'Freelancer'}${pp.city ? ` in ${pp.city}` : ''}`,
-    description: `${pp.bio?.slice(0, 130) ?? `Hire ${pp.full_name} on HN Creative Agency.`} ${pp.rating_count ? `Rated ${Number(pp.rating_avg).toFixed(1)}/5 from ${pp.rating_count} reviews.` : ''}`,
+    description: `${pp.bio?.slice(0, 130) ?? `Hire ${pp.full_name} on HN Creative.`} ${pp.rating_count ? `Rated ${Number(pp.rating_avg).toFixed(1)}/5 from ${pp.rating_count} reviews.` : ''}`,
     path: `/freelancers/${pp.id}`, image: pp.avatar_url, type: 'profile',
     jsonLd: { '@context': 'https://schema.org', '@type': 'Person', name: pp.full_name, jobTitle: pp.title ?? undefined, address: pp.city ? { '@type': 'PostalAddress', addressLocality: pp.city, addressCountry: 'PK' } : undefined, knowsAbout: pp.skills },
   } : { title: loading ? 'Loading…' : 'Freelancer not found', noindex: true });

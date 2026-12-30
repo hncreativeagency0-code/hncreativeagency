@@ -58,6 +58,6 @@ export function suggestDescription(o: { service: string; audience: string; years
     '',
     o.skills?.length ? `TOOLS: ${o.skills.slice(0, 6).join(', ')}` : '',
     '',
-    'Message me before ordering if you have questions — I usually reply within an hour. Your payment is protected by HN until you approve the work.',
+    'Message me before ordering if you have questions — I usually reply within an hour. Your payment is protected by HN Creative until you approve the work.',
   ].filter((l, i, arr) => !(l === '' && arr[i - 1] === '')).join('\n').trim();
 }

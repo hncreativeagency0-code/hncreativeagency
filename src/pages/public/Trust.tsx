@@ -63,11 +63,11 @@ export function Pricing() {
 
       <section className="bg-surface py-14 dark:bg-navy-950/40">
         <div className="mx-auto max-w-6xl px-4 sm:px-6">
-          <SectionTitle title="HN vs. international platforms" sub={`Fiverr figures use its published 20% seller fee and 5.5% buyer fee (checked ${FIVERR.checkedOn}; check fiverr.com for current rates). Fiverr also adds a small-order fee.`} />
+          <SectionTitle title="HN Creative vs. international platforms" sub={`Fiverr figures use its published 20% seller fee and 5.5% buyer fee (checked ${FIVERR.checkedOn}; check fiverr.com for current rates). Fiverr also adds a small-order fee.`} />
           <Card className="mt-8 overflow-x-auto">
             <table className="w-full min-w-[640px] text-sm">
               <thead><tr className="border-b border-slate-100 text-left text-xs uppercase text-muted dark:border-navy-700">
-                <th className="p-4">Order</th><th className="p-4">Fiverr — client pays</th><th className="p-4">Fiverr — seller gets</th><th className="p-4 text-brand">HN — client pays</th><th className="p-4 text-brand">HN — freelancer gets</th>
+                <th className="p-4">Order</th><th className="p-4">Fiverr — client pays</th><th className="p-4">Fiverr — seller gets</th><th className="p-4 text-brand">HN Creative — client pays</th><th className="p-4 text-brand">HN Creative — freelancer gets</th>
               </tr></thead>
               <tbody>
                 {rows.map((r) => (
@@ -94,7 +94,7 @@ export function Pricing() {
       </section>
 
       <section className="mx-auto max-w-6xl px-4 py-14 sm:px-6">
-        <SectionTitle title="Typical package prices" sub="Recommended starting prices on HN. Each freelancer sets their own prices; agency packages are on the Agency page." />
+        <SectionTitle title="Typical package prices" sub="Recommended starting prices on HN Creative. Each freelancer sets their own prices; agency packages are on the Agency page." />
         <div className="mt-10 space-y-10">
           {SERVICES.map((sv) => (
             <div key={sv.slug}>
@@ -122,15 +122,15 @@ export function Pricing() {
 /* ---------------------------- Money-back guarantee ---------------------------- */
 export function Guarantee() {
   const s = usePublicSettings();
-  useSeo({ title: 'Money-Back Guarantee – Work Done or Your Money Back', description: 'Your payment is held safely until you approve the delivery. If a freelancer doesn’t deliver, HN’s agency team completes the work or you get a refund.', path: '/guarantee' });
+  useSeo({ title: 'Money-Back Guarantee – Work Done or Your Money Back', description: 'Your payment is held safely until you approve the delivery. If a freelancer doesn’t deliver, HN Creative Agency’s team completes the work or you get a refund.', path: '/guarantee' });
   return (
     <div>
       <Hero icon={RotateCcw} eyebrow="Money-back guarantee" title="Work done — or your money back" urdu="کام پورا یا پیسے واپس"
-        sub="Hiring someone you haven’t met shouldn’t be a gamble. Here’s exactly how we protect every order on HN." />
+        sub="Hiring someone you haven’t met shouldn’t be a gamble. Here’s exactly how we protect every order on HN Creative." />
       <section className="mx-auto max-w-5xl px-4 sm:px-6">
         <div className="grid gap-5 md:grid-cols-3">
           {[
-            { i: Lock, t: '1. Your payment is held', d: 'When you pay, the money stays with HN. The freelancer is paid only after you approve the delivery.' },
+            { i: Lock, t: '1. Your payment is held', d: 'When you pay, the money stays with HN Creative. The freelancer is paid only after you approve the delivery.' },
             { i: RotateCcw, t: '2. Revisions included', d: 'Every package lists its revisions. Ask for changes until the work matches what was agreed.' },
             { i: Gavel, t: '3. We step in', d: 'If something goes wrong, open a dispute. Our team reviews the order, the chat and the files.' },
           ].map((x) => <Card key={x.t} className="p-6"><x.i className="h-6 w-6 text-brand" /><h3 className="mt-3 font-heading font-semibold">{x.t}</h3><p className="mt-1.5 text-sm text-muted">{x.d}</p></Card>)}
@@ -148,7 +148,7 @@ export function Guarantee() {
           </Card>
           <Card className="border-brand/40 p-7">
             <h2 className="flex items-center gap-2 font-heading text-xl font-semibold"><Users className="h-5 w-5 text-brand" />Or our agency team finishes it</h2>
-            <p className="mt-4 text-sm text-muted">HN is also a full creative agency in Lahore. If a freelancer can’t complete your order, we can offer to have our in-house team finish it at no extra cost — you choose between that and a refund.</p>
+            <p className="mt-4 text-sm text-muted">HN Creative Agency is our full-service agency in Lahore. If a freelancer can’t complete your order, we can offer to have our in-house team finish it at no extra cost — you choose between that and a refund.</p>
           </Card>
           <Card className="p-7">
             <h2 className="flex items-center gap-2 font-heading text-xl font-semibold"><Clock className="h-5 w-5 text-amber-500" />Late delivery credit</h2>
@@ -157,7 +157,7 @@ export function Guarantee() {
           <Card className="p-7">
             <h2 className="flex items-center gap-2 font-heading text-xl font-semibold"><X className="h-5 w-5 text-red-500" />When the guarantee doesn’t apply</h2>
             <ul className="mt-4 space-y-2 text-sm text-muted [&_li]:ml-5 [&_li]:list-disc">
-              <li>Payments made outside HN (directly to a freelancer’s account).</li>
+              <li>Payments made outside HN Creative (directly to a freelancer’s account).</li>
               <li>Orders you approved, or that auto-completed after {s?.auto_complete_days ?? 3} days without a reply.</li>
               <li>Changes in what you want after the work matches the original brief — those are new orders.</li>
               <li>Results that no one can promise, such as a number of sales from ads.</li>
@@ -182,7 +182,7 @@ export function Guarantee() {
 /* ------------------------------ Trust & safety ------------------------------ */
 export function TrustSafety() {
   const c = useSiteContact();
-  useSeo({ title: 'Trust & Safety – Payment Protection & Verified Freelancers', description: 'How HN protects your money and data: payment held until approval, CNIC-verified freelancers, private files, two-step login and fast dispute support.', path: '/trust-safety' });
+  useSeo({ title: 'Trust & Safety – Payment Protection & Verified Freelancers', description: 'How HN Creative protects your money and data: payment held until approval, CNIC-verified freelancers, private files, two-step login and fast dispute support.', path: '/trust-safety' });
   return (
     <div>
       <Hero icon={ShieldCheck} eyebrow="Trust & safety" title="Your payment is safe until you approve the delivery"
@@ -192,7 +192,7 @@ export function TrustSafety() {
         <Card className="p-7">
           <h2 className="flex items-center gap-2 font-heading text-xl font-semibold"><Wallet className="h-5 w-5 text-brand" />Payment protection</h2>
           <div className="mt-4 grid gap-4 text-sm text-muted md:grid-cols-3">
-            <p><b className="text-navy dark:text-white">Pay HN, not the freelancer.</b> All payments go to HN Creative Agency’s business accounts shown at checkout — never to a personal number.</p>
+            <p><b className="text-navy dark:text-white">Pay HN Creative, not the freelancer.</b> All payments go to HN Creative Agency’s business accounts shown at checkout — never to a personal number.</p>
             <p><b className="text-navy dark:text-white">Held until approval.</b> The freelancer’s earning is released only after you approve the delivery or the auto-approve period ends.</p>
             <p><b className="text-navy dark:text-white">Every rupee is tracked.</b> Payments, refunds and payouts are recorded in an audit log reviewed by our finance team.</p>
           </div>
@@ -224,8 +224,8 @@ export function TrustSafety() {
             </ul>
           </Card>
           <Card className="p-7">
-            <h2 className="flex items-center gap-2 font-heading text-lg font-semibold"><MessageSquare className="h-5 w-5 text-brand" />Keep it on HN</h2>
-            <p className="mt-3 text-sm text-muted">Talk, share files and pay through HN. If anyone asks you to pay outside the platform or share contact details to avoid fees, please report it — off-platform payments aren’t protected.</p>
+            <h2 className="flex items-center gap-2 font-heading text-lg font-semibold"><MessageSquare className="h-5 w-5 text-brand" />Keep it on HN Creative</h2>
+            <p className="mt-3 text-sm text-muted">Talk, share files and pay through HN Creative. If anyone asks you to pay outside the platform or share contact details to avoid fees, please report it — off-platform payments aren’t protected.</p>
           </Card>
           <Card className="p-7">
             <h2 className="flex items-center gap-2 font-heading text-lg font-semibold"><Flag className="h-5 w-5 text-brand" />Report a problem</h2>
@@ -234,7 +234,7 @@ export function TrustSafety() {
         </div>
         <div className={cn('flex gap-3 rounded-xl border border-amber-200 bg-amber-50 p-4 text-sm text-amber-800 dark:border-amber-500/30 dark:bg-amber-500/10 dark:text-amber-300')}>
           <AlertTriangle className="h-5 w-5 shrink-0" />
-          <p>HN never contacts you from a personal number asking for payment. Our only payment accounts are the ones shown on the checkout page of your order.</p>
+          <p>HN Creative never contacts you from a personal number asking for payment. Our only payment accounts are the ones shown on the checkout page of your order.</p>
         </div>
       </section>
     </div>

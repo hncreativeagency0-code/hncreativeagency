@@ -2,7 +2,7 @@
 // Wire it up in Supabase → Database → Webhooks: table `notifications`, event INSERT,
 // type "Supabase Edge Function" → send-email, and add header  x-webhook-secret: <WEBHOOK_SECRET>.
 //
-// Secrets: RESEND_API_KEY, EMAIL_FROM (e.g. "HN Creative Agency <notifications@yourdomain.com>"),
+// Secrets: RESEND_API_KEY, EMAIL_FROM (e.g. "HN Creative <notifications@yourdomain.com>"),
 //          SITE_URL (e.g. https://hncreativeagency.pages.dev), WEBHOOK_SECRET
 // Users can opt out in Settings (profile_private.email_notifications).
 //
@@ -62,7 +62,7 @@ Deno.serve(async (req) => {
   const link = record.link ? `${site}${record.link}` : site;
   const html = `
     <div style="font-family:Inter,Arial,sans-serif;max-width:520px;margin:auto;padding:24px;color:#0F172A">
-      <p style="font-weight:600;color:#6C63FF;margin:0 0 16px">HN Creative Agency</p>
+      <p style="font-weight:600;color:#6C63FF;margin:0 0 16px">HN Creative</p>
       <h2 style="margin:0 0 8px;font-size:18px">${esc(record.title)}</h2>
       ${record.body ? `<p style="color:#64748B;margin:0 0 20px">${esc(record.body)}</p>` : ''}
       <a href="${esc(link)}" style="display:inline-block;background:#6C63FF;color:#fff;padding:10px 18px;border-radius:10px;text-decoration:none">Open</a>

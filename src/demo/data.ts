@@ -219,7 +219,7 @@ export function seed(): Record<string, Row[]> {
     { id: 3, actor_id: 'u-admin', action: 'gig.approve', entity: 'gig', entity_id: 'g-social', details: {}, created_at: at(21 * D) },
   ];
   const platform_settings = [
-    ['commission_rate', 0.1], ['client_service_fee_rate', 0.03], ['clearance_days', 7], ['min_withdrawal', 1000], ['auto_complete_days', 3], ['gig_moderation', true], ['online_payments_enabled', true],
+    ['commission_rate', 0.1], ['client_service_fee_rate', 0.03], ['clearance_days', 7], ['min_withdrawal', 1000], ['auto_complete_days', 3], ['gig_moderation', true], ['auto_approve_gigs', true], ['auto_verify_payments', true], ['online_payments_enabled', true],
     ['client_fee_free_threshold', 5000], ['level_commission', { rising: 0.09, top: 0.08 }], ['seller_level_rules', { rising: { orders: 5, rating: 4.5 }, top: { orders: 25, rating: 4.7, reviews: 10 } }],
     ['founding_program', { enabled: true, commission_rate: 0, months: 3, slots: 50 }], ['late_compensation_rate', 0.1], ['referral_reward', { enabled: true, amount: 500, min_order: 2000 }],
     ['payout_sla_days', 3], ['company_info', { legal_name: '', registration: '', ntn: '', address: '' }], ['booking_url', ''], ['support_hours', 'Mon–Sat, 10am–7pm (PKT)'],

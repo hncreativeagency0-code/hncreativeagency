@@ -69,7 +69,7 @@ export function WhatsAppFloat() {
   const c = useSiteContact();
   const { t } = useLang();
   return (
-    <a href={waLink(c.whatsapp, 'Assalam o Alaikum! I have a question about HN Creative Agency.')} target="_blank" rel="noopener noreferrer"
+    <a href={waLink(c.whatsapp, 'Assalam o Alaikum! I have a question about HN Creative.')} target="_blank" rel="noopener noreferrer"
       onClick={() => track('contact', { method: 'whatsapp' })}
       className="fixed bottom-5 left-4 z-[60] flex h-12 items-center gap-2 rounded-full bg-[#25D366] px-4 text-sm font-semibold text-white shadow-lg shadow-black/20 transition hover:scale-105 sm:bottom-6 sm:left-6"
       aria-label={t('whatsapp')} style={{ marginBottom: 'env(safe-area-inset-bottom, 0px)' }}>

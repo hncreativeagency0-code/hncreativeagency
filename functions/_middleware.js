@@ -8,26 +8,26 @@
    Optional: VITE_SITE_URL (defaults to the request origin). */
 
 const STATIC = {
-  '/': ['Pakistan’s Affordable & Safe Freelance Marketplace', 'Hire verified Pakistani freelancers for logos, websites, video editing, social media and ads. Pay with JazzCash, Easypaisa or bank transfer. Work done or your money back.'],
+  '/': ['Pakistan’s Professional & Secure Freelance Marketplace', 'Hire verified Pakistani freelancers for logos, websites, video editing, social media and ads. Pay with JazzCash, Easypaisa or bank transfer. Work done or your money back.'],
   '/explore': ['Explore Freelance Services in Pakistan', 'Browse logo design, websites, video editing, social media and ads services with clear PKR packages.'],
   '/freelancers': ['Hire Pakistani Freelancers', 'Browse verified Pakistani designers, video editors, developers and marketers.'],
   '/jobs': ['Freelance Requests from Pakistani Clients', 'Open requests from clients in Pakistan. Send a proposal in minutes.'],
   '/post-request': ['Post a Request – Get Proposals from Freelancers', 'Describe what you need and get proposals with prices in PKR. Free to post.'],
-  '/agency': ['Creative Agency in Lahore – Branding, Websites & Marketing in PKR', 'HN’s in-house team handles branding, websites, social media and ads. Packages from PKR 3,000.'],
+  '/agency': ['Creative Agency in Lahore – Branding, Websites & Marketing in PKR', 'HN Creative Agency’s in-house team handles branding, websites, social media and ads. Packages from PKR 3,000.'],
   '/pricing': ['Pricing & Fees – Lower Fees than Fiverr', 'Freelancers keep 90% of every order. No client fee on orders up to PKR 5,000.'],
   '/guarantee': ['Money-Back Guarantee – Work Done or Your Money Back', 'Your payment is held until you approve the delivery. If the work isn’t delivered, you get a refund.'],
   '/trust-safety': ['Trust & Safety – Payment Protection & Verified Freelancers', 'Payment held until approval, CNIC-verified freelancers, private files and fast dispute support.'],
   '/case-studies': ['Case Studies & Portfolio', 'Work by HN Creative Agency’s studio team.'],
   '/blog': ['Blog – Price Guides & Hiring Tips for Pakistan', 'Logo design prices, website costs, social media packages and safe hiring tips.'],
   '/services': ['Services – Logo, Website, Video, Social Media & Ads in PKR', 'Clear PKR starting prices for the most popular services.'],
-  '/managed-projects': ['Managed Projects – HN Runs Your Project End-to-End', 'One project manager, one PKR price, guaranteed quality.'],
+  '/managed-projects': ['Managed Projects – HN Creative Runs Your Project End-to-End', 'One project manager, one PKR price, guaranteed quality.'],
   '/book-consultation': ['Book a Free Consultation', 'A free 20-minute call to plan your logo, website, social media or ads — in Urdu or English.'],
-  '/about': ['About Us', 'A Lahore-based creative agency building Pakistan’s safe freelance marketplace.'],
+  '/about': ['About Us', 'A Lahore-based creative agency building Pakistan’s secure freelance marketplace.'],
   '/contact': ['Contact Us – WhatsApp, Email & Office in Lahore', 'Talk to us in Urdu or English on WhatsApp or by email.'],
   '/how-it-works': ['How It Works – Hire or Sell Safely', 'Find a freelancer, pay safely, approve the delivery — or get your money back.'],
   '/help': ['Help Center', 'Answers about payments, fees, payouts, refunds and verification.'],
 };
-const BRAND = 'HN Creative Agency';
+const BRAND = 'HN Creative';
 const esc = (s) => String(s ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const clip = (s, n = 158) => { const t = String(s ?? '').replace(/\s+/g, ' ').trim(); return t.length > n ? `${t.slice(0, n - 1)}…` : t; };
 const money = (n) => `PKR ${Number(n ?? 0).toLocaleString('en-PK')}`;

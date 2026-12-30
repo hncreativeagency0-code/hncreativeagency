@@ -1,5 +1,5 @@
 /* Marketing content: service landing pages, PKR package guide, agency plans.
-   Prices are HN's recommended starting points (Oct 2026 market check); freelancers set their own gig prices. */
+   Prices are HN Creative's recommended starting points (Oct 2026 market check); freelancers set their own gig prices. */
 
 export interface Tier { name: string; price: number; includes: string }
 export interface ServiceGuide {
@@ -24,7 +24,7 @@ export const SERVICES: ServiceGuide[] = [
     title: 'Logo Design in Pakistan – from PKR 3,000',
     description: 'Hire a verified logo designer in Pakistan. Clear PKR packages from PKR 3,000, source files included in Standard, money-back guarantee.',
     intro: [
-      'A good logo is the first thing customers remember. On HN you hire Pakistani designers who show real portfolios, fixed PKR prices and a clear number of concepts and revisions — no surprises.',
+      'A good logo is the first thing customers remember. On HN Creative you hire Pakistani designers who show real portfolios, fixed PKR prices and a clear number of concepts and revisions — no surprises.',
       'Small businesses usually start with the Basic package and upgrade to a full brand guide when they print packaging or launch a website.',
     ],
     tiers: [
@@ -45,7 +45,7 @@ export const SERVICES: ServiceGuide[] = [
     title: 'Website Development in Pakistan – Landing Pages from PKR 15,000',
     description: 'Business websites, landing pages and Shopify stores built by verified Pakistani developers. Fixed PKR packages, mobile-friendly, SEO basics included.',
     intro: [
-      'Get a fast, mobile-friendly website without paying agency overheads. Developers on HN quote in PKR, show live examples and deliver in clear milestones.',
+      'Get a fast, mobile-friendly website without paying agency overheads. Developers on HN Creative quote in PKR, show live examples and deliver in clear milestones.',
       'Need more than a website? Our agency team can manage the project end-to-end with a single project manager.',
     ],
     tiers: [
@@ -109,7 +109,7 @@ export const SERVICES: ServiceGuide[] = [
     title: 'Meta & Google Ads Management in Pakistan',
     description: 'Facebook, Instagram, Google and TikTok ads run by experienced Pakistani marketers. Pixel setup, audience research and weekly reports in PKR packages.',
     intro: [
-      'Turn ad spend into leads and sales. Marketers on HN set up tracking properly, test creatives and report results every week.',
+      'Turn ad spend into leads and sales. Marketers on HN Creative set up tracking properly, test creatives and report results every week.',
       'Not sure where to start? Book a free consultation and our agency team will recommend a budget and channel.',
     ],
     tiers: [

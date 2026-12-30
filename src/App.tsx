@@ -171,6 +171,8 @@ export default function App() {
                     <Route index element={<AdminOverview />} />
                     <Route path="users" element={<AdminUsers />} />
                     <Route path="gigs" element={<AdminGigs />} />
+                    <Route path="gigs/new" element={<GigEditor admin />} />
+                    <Route path="gigs/:id/edit" element={<GigEditor admin />} />
                     <Route path="categories" element={<AdminCategories />} />
                     <Route path="leads" element={<AdminLeads />} />
                     <Route path="verification" element={<AdminVerification />} />

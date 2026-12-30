@@ -11,7 +11,7 @@ interface SeoInput {
   jsonLd?: Record<string, unknown> | Record<string, unknown>[];
 }
 
-const DEFAULT_DESC = 'Pakistan’s affordable, safe freelance marketplace. Hire verified designers, video editors, web developers and marketers — pay with JazzCash, Easypaisa or bank transfer. Work done or your money back.';
+const DEFAULT_DESC = 'Pakistan’s professional, secure freelance marketplace. Hire verified designers, video editors, web developers and marketers — pay with JazzCash, Easypaisa or bank transfer. Work done or your money back.';
 
 function setMeta(attr: 'name' | 'property', key: string, value: string | null) {
   let el = document.head.querySelector<HTMLMetaElement>(`meta[${attr}="${key}"]`);
@@ -29,7 +29,7 @@ function setLink(rel: string, href: string) {
 export function useSeo({ title, description, path, image, type = 'website', noindex, jsonLd }: SeoInput) {
   const json = jsonLd ? JSON.stringify(jsonLd) : '';
   useEffect(() => {
-    const full = title ? `${title} | ${SITE.name}` : `${SITE.name} – Pakistan’s Safe Freelance Marketplace`;
+    const full = title ? `${title} | ${SITE.name}` : `${SITE.name} – Pakistan’s Secure Freelance Marketplace`;
     const desc = (description || DEFAULT_DESC).replace(/\s+/g, ' ').trim().slice(0, 160);
     const url = `${SITE.url}${path ?? (typeof window !== 'undefined' ? window.location.pathname : '/')}`;
     const img = image && /^https?:/.test(image) ? image : `${SITE.url}${image || SITE.ogImage}`;

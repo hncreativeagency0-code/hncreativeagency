@@ -94,9 +94,9 @@ export function SecurityTab() {
       <Card className="p-6 text-sm">
         <h3 className="font-heading font-semibold">Security tips</h3>
         <ul className="mt-2 space-y-1.5 text-muted [&_li]:ml-5 [&_li]:list-disc">
-          <li>HN will never ask for your password, OTP or banking PIN on WhatsApp or by phone.</li>
+          <li>HN Creative will never ask for your password, OTP or banking PIN on WhatsApp or by phone.</li>
           <li>Use a password you don’t use on any other site.</li>
-          <li>Report anyone who asks you to pay or get paid outside HN.</li>
+          <li>Report anyone who asks you to pay or get paid outside HN Creative.</li>
         </ul>
       </Card>
     </div>
@@ -222,7 +222,7 @@ export function ReferralTab() {
                 <div className="mt-4 flex flex-col gap-2 sm:flex-row">
                   <code className="min-w-0 flex-1 truncate rounded-xl border border-slate-200 bg-slate-50 px-3 py-2.5 text-sm dark:border-navy-700 dark:bg-navy-900">{link}</code>
                   <Button variant="outline" onClick={() => copy(link)}><Copy className="h-4 w-4" />Copy</Button>
-                  <a href={waLink('', `Join me on HN Creative Agency — Pakistan’s safe freelance marketplace. Sign up with my link and we both get ${money(amount)} credit: ${link}`)} target="_blank" rel="noopener noreferrer"
+                  <a href={waLink('', `Join me on HN Creative — Pakistan’s secure freelance marketplace. Sign up with my link and we both get ${money(amount)} credit: ${link}`)} target="_blank" rel="noopener noreferrer"
                     className="inline-flex h-10 items-center justify-center gap-2 rounded-xl bg-[#25D366] px-4 text-sm font-medium text-white"><Share2 className="h-4 w-4" />WhatsApp</a>
                 </div>
               )}

@@ -80,7 +80,7 @@ export const DEFAULT_CHANNELS: PaymentChannels = {
 export interface PlatformSettings {
   payment_channels: PaymentChannels;
   commission_rate: number; client_service_fee_rate: number; clearance_days: number; min_withdrawal: number;
-  auto_complete_days: number; gig_moderation: boolean; online_payments_enabled: boolean;
+  auto_complete_days: number; gig_moderation: boolean; auto_approve_gigs: boolean; auto_verify_payments: boolean; online_payments_enabled: boolean;
   bank_instructions: { account_title: string; bank_name: string; iban: string; account_number: string; notes: string };
   site_contact: { email: string; phone: string; whatsapp: string; address: string };
   client_fee_free_threshold: number;
@@ -96,7 +96,7 @@ export interface PlatformSettings {
   online_gateway: { provider: string; label: string; methods: string[] };
 }
 export const DEFAULT_SETTINGS: Omit<PlatformSettings, 'payment_channels' | 'bank_instructions' | 'site_contact'> = {
-  commission_rate: 0.1, client_service_fee_rate: 0.03, clearance_days: 7, min_withdrawal: 1000, auto_complete_days: 3, gig_moderation: true,
+  commission_rate: 0.1, client_service_fee_rate: 0.03, clearance_days: 7, min_withdrawal: 1000, auto_complete_days: 3, gig_moderation: true, auto_approve_gigs: false, auto_verify_payments: false,
   online_payments_enabled: false, client_fee_free_threshold: 5000, level_commission: { rising: 0.09, top: 0.08 },
   seller_level_rules: { rising: { orders: 5, rating: 4.5 }, top: { orders: 25, rating: 4.7, reviews: 10 } },
   founding_program: { enabled: true, commission_rate: 0, months: 3, slots: 50 }, late_compensation_rate: 0.1,
@@ -128,4 +128,17 @@ export function usePublicSettings() {
   const [s, setS] = useState<PlatformSettings | null>(null);
   useEffect(() => { let on = true; loadSettings().then((x) => on && setS(x)).catch(() => null); return () => { on = false; }; }, []);
   return s;
+}
+
+/** True for the single owner account (full control). The database enforces this; the UI only hides what won't work. */
+export function useIsOwner() {
+  const { user } = useAuth();
+  const [owner, setOwner] = useState<boolean | null>(null);
+  useEffect(() => {
+    let on = true;
+    if (!user) { setOwner(false); return; }
+    supabase.rpc('is_owner').then(({ data }) => { if (on) setOwner(data === true); });
+    return () => { on = false; };
+  }, [user?.id]); // eslint-disable-line react-hooks/exhaustive-deps
+  return owner;
 }

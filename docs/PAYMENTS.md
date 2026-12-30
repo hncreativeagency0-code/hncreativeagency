@@ -24,6 +24,16 @@ Safeguards: amount must equal the order total; one live payment per order; the s
 
 > Never approve from the screenshot alone. Screenshots are easy to fake — confirm the TID and amount on your bank, JazzCash or Easypaisa statement.
 
+## Automatic verification
+**Admin → Payments → Receipts:** paste the transaction IDs and amounts from your own statement. When a client's method, TID and amount all match a receipt, the payment is approved and the order starts, whichever was entered first. Spaces, dashes and capital letters in the TID are ignored.
+
+- A client's TID or screenshot alone never approves anything. With no matching receipt it waits under **To verify**.
+- Each receipt pays for one order only.
+- The owner can switch this off in **Admin → Settings → Automation**.
+- Nothing reads your JazzCash, Easypaisa or bank account by itself. For payments with no admin work at all, connect a gateway (below).
+
+**Add payment** (same page) records money from a client who paid you directly and did not submit it on the website.
+
 ## Payouts to freelancers (manual)
 - On completion, the freelancer's net earning (price − commission) enters **pending** in the ledger.
 - After `clearance_days` (default 7) it moves to **available**.

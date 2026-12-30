@@ -2,6 +2,7 @@
    It mimics the real database functions closely enough to click through every workflow,
    but nothing is persisted and there is no security — the real rules live in Postgres. */
 import { seed, DEMO_USERS } from './data';
+import { hasContact, normRef } from './automation';
 
 type Row = Record<string, any>; // eslint-disable-line @typescript-eslint/no-explicit-any
 const db: Record<string, Row[]> = /* @__PURE__ */ seed();
@@ -205,6 +206,27 @@ function syncGig(gigId: string) {
   const pk = db.gig_packages.filter((p) => p.gig_id === gigId);
   g.starting_price = pk.length ? Math.min(...pk.map((p) => Number(p.price))) : null;
   g.min_delivery_days = pk.length ? Math.min(...pk.map((p) => Number(p.delivery_days))) : null;
+}
+
+const receiptList = () => (db.payment_receipts ??= []);
+function confirmPayment(p: Row, actor: string | null) {
+  const o = O(p.order_id);
+  Object.assign(p, { status: 'paid', verified_by: actor, verified_at: now() });
+  const next = o.offer_id ? 'active' : 'pending_acceptance';
+  event(o, actor, 'Payment confirmed', next, p.reference);
+  Object.assign(o, { payment_status: 'paid', status: next, ...(next === 'active' ? { accepted_at: now(), due_at: later(o.delivery_days) } : {}) });
+  notify(o.client_id, 'payment', 'Payment confirmed', o.order_number, `/app/orders/${o.id}`);
+  notify(o.freelancer_id, 'new_order', next === 'active' ? 'New order started' : 'New order — please accept', o.title, `/app/orders/${o.id}`);
+  const r = receiptList().find((x) => x.channel === p.channel && x.ref_norm === normRef(p.payer_reference) && !x.payment_id);
+  if (r) r.payment_id = p.id;
+}
+function matchPayment(p: Row): boolean {
+  if (!setting('auto_verify_payments') || p.status !== 'awaiting_verification') return false;
+  const ref = normRef(p.payer_reference);
+  if (!receiptList().some((r) => r.channel === p.channel && r.ref_norm === ref && Number(r.amount) === Number(p.amount) && !r.payment_id)) return false;
+  if (db.payments.some((x) => x !== p && x.channel === p.channel && x.status === 'paid' && normRef(x.payer_reference) === ref)) return false;
+  confirmPayment(p, null); audit(null, 'payment.auto_verify', 'payment', p.id, { amount: p.amount });
+  return true;
 }
 
 /* ---------- RPC (mirrors the real Postgres functions) ---------- */
@@ -427,8 +449,31 @@ function rpc(fn: string, a: Row, me: string | null): unknown {
       const p = { id: uuid(), order_id: o.id, client_id: uid, amount: o.total_amount, currency: 'PKR', method: 'bank_transfer', channel: ch, provider: null, status: 'awaiting_verification', reference: `PAY-${uuid().replace(/-/g, '').slice(0, 12).toUpperCase()}`, provider_txn_id: null, payer_reference: a.p_payer_reference, payer_name: a.p_payer_name, proof_path: a.p_proof_path, submitted_at: now(), verified_by: null, verified_at: null, rejection_reason: null, created_at: now() };
       db.payments.push(p); o.payment_status = 'awaiting_verification';
       event(o, uid, `${ch[0].toUpperCase()}${ch.slice(1)} payment submitted — awaiting verification`, null, a.p_payer_reference);
-      notify('u-admin', 'payment_review', 'Payment awaiting verification', `${o.order_number} · PKR ${o.total_amount}`, '/admin/payments');
+      if (matchPayment(p)) notify('u-admin', 'payment_review', 'Payment verified automatically', `${o.order_number} · PKR ${o.total_amount}`, `/admin/orders/${o.id}`);
+      else notify('u-admin', 'payment_review', 'Payment awaiting verification', `${o.order_number} · PKR ${o.total_amount}`, '/admin/payments');
       return p.id;
+    }
+    case 'is_owner': return P(me)?.role === 'admin';
+    case 'admin_add_receipts': {
+      let added = 0, matched = 0;
+      for (const r of a.p_rows as Row[]) {
+        const ref_norm = normRef(r.reference);
+        if (receiptList().some((x) => x.channel === a.p_channel && x.ref_norm === ref_norm)) continue;
+        receiptList().push({ id: uuid(), channel: a.p_channel, reference: r.reference, ref_norm, amount: r.amount, payment_id: null, added_by: me, created_at: now() }); added++;
+      }
+      db.payments.filter((p) => p.status === 'awaiting_verification' && (p.channel ?? 'bank') === a.p_channel).forEach((p) => { if (matchPayment(p)) matched++; });
+      audit(me, 'receipts.add', 'payment', '', { channel: a.p_channel, added });
+      return { added, duplicates: a.p_rows.length - added, matched };
+    }
+    case 'admin_delete_receipt': { db.payment_receipts = receiptList().filter((r) => r.id !== a.p_receipt || r.payment_id); return null; }
+    case 'admin_record_payment': {
+      const o = db.orders.find((x) => x.order_number === String(a.p_order_number).trim().toUpperCase());
+      if (!o) throw new Error('Order not found');
+      if (o.payment_status === 'awaiting_verification') throw new Error('The client already submitted this payment — approve it under “To verify”');
+      if (o.status !== 'pending_payment') throw new Error('This order is not waiting for a payment');
+      const p: Row = { id: uuid(), order_id: o.id, client_id: o.client_id, amount: o.total_amount, currency: 'PKR', method: 'bank_transfer', channel: a.p_channel, status: 'awaiting_verification', reference: `PAY-${uuid().replace(/-/g, '').slice(0, 12).toUpperCase()}`, payer_reference: a.p_reference, payer_name: a.p_payer_name, proof_path: null, created_at: now() };
+      db.payments.push(p); confirmPayment(p, me); audit(me, 'payment.record', 'payment', p.id, { amount: p.amount });
+      return o.id;
     }
     case 'admin_review_payment': {
       const p = db.payments.find((x) => x.id === a.p_payment)!; const o = O(p.order_id);
@@ -516,7 +561,11 @@ function rpc(fn: string, a: Row, me: string | null): unknown {
       const g = db.gigs.find((x) => x.id === a.p_gig_id)!;
       if (!g.category_id) throw new Error('Choose a category'); if (!g.cover_url) throw new Error('Add a cover image');
       if (String(g.description).length < 120) throw new Error('Description must be at least 120 characters');
-      g.status = setting('gig_moderation') ? 'pending_review' : 'published'; if (g.status === 'published') g.published_at = now();
+      const pk = db.gig_packages.filter((p) => p.gig_id === g.id);
+      const t = String(g.title).trim();
+      const auto = setting('auto_approve_gigs') && !g.rejection_reason && /^i will /i.test(t) && t.length >= 25 && t.length <= 90 && !hasContact(JSON.stringify([g.title, g.description, g.requirements, g.faqs, g.extras, g.tags, pk.map((p) => [p.name, p.description, p.features])]));
+      g.status = setting('gig_moderation') && !auto ? 'pending_review' : 'published'; if (g.status === 'published') g.published_at = now();
+      if (auto && setting('gig_moderation')) notify('u-admin', 'gig_review', 'Gig approved automatically', g.title, `/gigs/${g.id}`);
       if (g.status === 'pending_review') notify('u-admin', 'gig_review', 'Gig awaiting review', g.title, '/admin/gigs');
       return g.status;
     }
@@ -607,6 +656,7 @@ export async function demoFetch(input: RequestInfo | URL, init: RequestInit = {}
         }
       }
       if (ep === 'user') return me ? json(userObj(me)) : json({ msg: 'Unauthorized' }, 401);
+      if (ep === 'verify') return json({ msg: 'Token has expired or is invalid', code: 403 }, 403); // no real sign-ups in the preview
       if (ep === 'signup') { const b = parse(); return json({ id: uuid(), aud: 'authenticated', role: '', email: b?.email, user_metadata: b?.data ?? {}, identities: [{}], created_at: now(), confirmation_sent_at: now() }); }
       return json({});
     }

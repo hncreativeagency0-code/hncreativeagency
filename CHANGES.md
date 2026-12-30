@@ -53,3 +53,37 @@ Not built (P3, later): business/team accounts, faster payouts for Pro sellers, m
 
 ## Database
 New migration `supabase/migrations/20261024000006_trust_and_growth.sql` (safe to run on the existing database). `npm run test:db` runs the full workflow + 36 new checks (fees, coupons, abuse attempts, proposals, verification, rate limits, analytics, levels, referrals, late credits).
+
+# v1.2 — Home page redesign (2 Dec 2026)
+- Hero: blurred looping video background (`public/media/hero-bg.mp4`, poster fallback, respects "reduce motion"), glass search panel with Quick / Popular tabs.
+- Category tabs (Graphics & Design … Music & Audio) with original CSS card artwork (browser windows, logo boards, dashboards, waveforms…) linking to Explore search.
+- Dark-brown "Grow your business with HN's creative experts" banner with the CEO portrait (`public/media/ceo.*`).
+- Code: `src/components/homeBanners.tsx`, used from `src/pages/public/Home.tsx`.
+
+# v1.3 — Fiverr-style home page (12 Dec 2026)
+Same section order as fiverr.com, with HN's own text and empty picture boxes to fill in.
+- Header: logo · Categories menu · search bar · Hire the Agency · Freelance on HN · اردو · theme · Sign in · Join, plus a second row of links (Explore, Freelancers, Requests, Our Agency, Pricing, Popular services, Freelancer stories, Post a request, FAQ).
+- Hero: video, headline, glass search (unchanged) + "Pay with: JazzCash · Easypaisa · Raast · Bank transfer" logo row.
+- Three dark cards: Build your website / Create your visuals / Grow your business, with chips and 3 freelancer photo boxes each (one card opens at a time).
+- Category tabs: every card is now a picture box + "Explore category" button.
+- "Hire people, not profiles" freelancer stories (photo or .mp4 video), "Create your HN profile" link.
+- Experts banner with the CEO (unchanged), FAQs (from the Help center), "Find freelance talent, your way" (search · post a request · hire the agency · free consultation · WhatsApp).
+- Footer: Fiverr-style 5 columns (Categories, For Clients, For Freelancers, HN Agency, Company), contact row, socials, language, PKR.
+- Removed from the home page (still on their own pages): fees band → /pricing, guarantee → /guarantee, agency packages → /agency, latest gigs → /explore, blog → /blog.
+- Pictures: put files in public/media/home/ — names and people/story texts are in src/content/homeMedia.ts.
+- FAQ list moved to src/content/faqs.ts (shared by Help page and home page).
+
+# v1.4 — Photos, brand name and wording (24 Dec 2026)
+- All 12 empty picture boxes on the home page now have photos (`public/media/home/`). 8 photos are used; 4 appear twice.
+- Platform name is now **HN Creative**. **HN Creative Agency** is used only for the in-house agency (agency page, packages, managed projects, payment recipient, legal operator).
+- Home page, FAQ and SEO wording tidied up; layout and sizes unchanged. New `og-image.jpg` with the new name.
+
+# v1.5 — Owner control and automation (24 Dec 2026)
+- **Owner account:** one email address is the main admin. It becomes admin by itself after email verification, cannot be demoted or suspended, and is the only one that can add/remove admins or change settings.
+- **Admin adds gigs:** Admin → Gigs → Add gig / Edit / Delete, on behalf of any freelancer.
+- **Admin adds payments:** Admin → Payments → Add payment, for clients who paid directly.
+- **Automatic gig approval:** gigs with a cover, category, “I will…” title and no contact details go live at once; others wait for review. Rejected gigs always need a person.
+- **Automatic payment verification:** Admin → Payments → Receipts. TID + method + amount must match a receipt from your statement.
+- **Sign-up code:** 6-digit email code, checked automatically. Two-step login codes too.
+- Switches for the automation: Admin → Settings → Automation.
+- New migration `20261224000007_owner_control.sql`; new tests `supabase/tests/owner.test.mjs`.

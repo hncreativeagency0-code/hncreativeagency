@@ -7,6 +7,7 @@ import { cn } from '@/lib/utils';
 import { useSeo, orgJsonLd } from '@/lib/seo';
 import { useSiteContact } from '@/lib/site';
 import { usePublicSettings } from '@/lib/hooks';
+import { FAQS } from '@/content/faqs';
 
 function Doc({ title, updated, children }: { title: string; updated?: string; children: ReactNode }) {
   return (
@@ -33,10 +34,10 @@ export function About() {
           <span className="text-sm font-semibold uppercase tracking-wider text-brand">About us</span>
           <h1 className="mt-2 font-heading text-4xl font-semibold text-navy dark:text-white">A creative agency that opened its doors to independent talent</h1>
           <p className="mt-4 leading-relaxed text-muted">HN Creative Agency started as a full-service digital agency in Lahore, helping brands establish a strong online presence through strategic design, development, branding, and marketing.</p>
-          <p className="mt-3 leading-relaxed text-muted">The marketplace extends that mission for Pakistan: clients hire skilled freelancers directly with clear PKR packages, low fees, real reviews, local payments (JazzCash, Easypaisa, Raast, bank transfer) and a simple promise — work done or your money back. Our agency team stays available for fully managed projects and as a backup when a freelancer can’t finish.</p>
+          <p className="mt-3 leading-relaxed text-muted">HN Creative, our marketplace, extends that mission for Pakistan: clients hire skilled freelancers directly with clear PKR packages, low fees, real reviews, local payments (JazzCash, Easypaisa, Raast, bank transfer) and a simple promise — work done or your money back. Our agency team stays available for fully managed projects and as a backup when a freelancer can’t finish.</p>
           <div className="mt-6 flex gap-3"><ButtonLink to="/explore">Explore services</ButtonLink><ButtonLink to="/agency" variant="outline">Meet the agency</ButtonLink></div>
         </div>
-        <LegacyImg src="/assets/images/image.png" alt="Haseeb Noor, CEO & Founder" className="mx-auto aspect-square w-full max-w-sm rounded-3xl object-cover shadow-card" />
+        <LegacyImg src="/assets/images/image.png" alt="Haseeb Noor, CEO & Founder" className="mx-auto aspect-square w-full max-w-sm rounded-3xl object-cover object-top shadow-card" />
       </section>
       <section className="mx-auto grid max-w-6xl gap-5 px-4 pb-10 sm:px-6 md:grid-cols-3">
         {[
@@ -52,7 +53,7 @@ export function About() {
         <Card className="p-6">
           <h2 className="flex items-center gap-2 font-heading text-lg font-semibold"><Users className="h-5 w-5 text-brand" />Our team</h2>
           <div className="mt-4 flex items-center gap-4">
-            <LegacyImg src="/assets/images/image.png" alt="Haseeb Noor" className="h-16 w-16 rounded-2xl object-cover" />
+            <LegacyImg src="/assets/images/image.png" alt="Haseeb Noor" className="h-16 w-16 rounded-2xl object-cover object-top" />
             <div><p className="font-semibold">Haseeb Noor</p><p className="text-sm text-muted">CEO & Founder</p></div>
           </div>
           <p className="mt-4 text-sm text-muted">Our in-house designers, developers and marketers work from Lahore. Team photos are added here as members join the agency.</p>
@@ -76,11 +77,11 @@ export function About() {
 
 export function HowItWorks() {
   const [tab, setTab] = useState<'client' | 'freelancer'>('client');
-  useSeo({ title: 'How It Works – Hire or Sell Safely', description: 'How hiring and selling works on HN: find a freelancer, pay safely with JazzCash, Easypaisa or bank transfer, approve the delivery — or get your money back.', path: '/how-it-works' });
+  useSeo({ title: 'How It Works – Hire or Sell Safely', description: 'How hiring and selling works on HN Creative: find a freelancer, pay safely with JazzCash, Easypaisa or bank transfer, approve the delivery — or get your money back.', path: '/how-it-works' });
   const steps = tab === 'client' ? [
     { i: Search, t: 'Find a service or freelancer', d: 'Search by keyword, filter by category, price, rating and delivery time, and compare packages.' },
     { i: MessageSquare, t: 'Talk before you buy', d: 'Message the freelancer, share files and voice notes, or start an audio/video call. Ask for a custom offer if no package fits.' },
-    { i: Wallet, t: 'Pay safely', d: 'Pay with JazzCash, Easypaisa, Raast or bank transfer (or instantly online where available). Your money is held by HN — the freelancer is paid only after you approve.' },
+    { i: Wallet, t: 'Pay safely', d: 'Pay with JazzCash, Easypaisa, Raast or bank transfer (or instantly online where available). Your money is held by HN Creative — the freelancer is paid only after you approve.' },
     { i: CheckCircle2, t: 'Review, revise, approve', d: 'Request revisions within your package limit. When you are happy, approve the delivery and leave a review. If it goes wrong, our money-back guarantee applies.' },
   ] : [
     { i: PenTool, t: 'Build your profile', d: 'Add your title, skills, experience, languages and portfolio. A complete profile ranks better.' },
@@ -122,24 +123,10 @@ export function HowItWorks() {
   );
 }
 
-const FAQS: [string, string][] = [
-  ['How do payments work?', 'At checkout you pay the package price (plus a small service fee only on orders above PKR 5,000). Pay with JazzCash, Easypaisa, Raast or bank transfer — or instantly online where available. Transfers are confirmed by our team, usually within a few business hours, and then your order starts.'],
-  ['Is my money safe?', 'Yes. Your payment is safe until you approve the delivery. HN holds it in our business account and releases the freelancer’s earning only after you approve the work (or after the auto-approve period if you don’t reply). If the work isn’t delivered as agreed, you get a refund under our money-back guarantee.'],
-  ['What is the money-back guarantee?', 'If a freelancer declines, doesn’t deliver, or delivers work that doesn’t match the agreed package, open a dispute. Our team will either get the work completed — sometimes by our own agency team — or refund you. Late deliveries also earn you an automatic credit.'],
-  ['How long does payment verification take?', 'Usually within a few business hours. If the reference cannot be matched, the payment is marked rejected with a reason and you can resubmit.'],
-  ['What if I am not happy with the delivery?', 'Request a revision within your package’s revision limit. If you still cannot agree with the freelancer, open a dispute from the order page and our team will review the case.'],
-  ['When do freelancers get paid?', 'When an order is completed, the earning (price minus commission) goes to the freelancer’s pending balance. After the clearance period it becomes available to withdraw. The wallet shows the release date and the expected payment date for each withdrawal.'],
-  ['What are the fees?', 'Freelancers pay 10% commission (less for Rising and Top Sellers, and 0% for Founding Freelancers during the offer). Clients pay no service fee on orders up to PKR 5,000 and 3% above. See the Pricing & Fees page for examples.'],
-  ['Can I post a job instead of searching?', 'Yes. Use “Post a request” to describe what you need. Freelancers send proposals with a price and timeline, and you hire the one you like.'],
-  ['Can I talk to a freelancer before ordering?', 'Yes. Use “Contact” on any gig or profile to chat, share files, send voice notes or start an audio/video call. You can also send a custom project request.'],
-  ['Can I pay a freelancer outside the platform?', 'Please don’t. Off-platform payments are not protected, cannot be refunded by us, and break our Terms. Report any such request.'],
-  ['How do I become a verified freelancer?', 'Go to Settings → Verification, upload a photo of your CNIC and add links to your work. Our team reviews it within 2 business days and adds the verified badge.'],
-  ['Do you support Urdu?', 'Yes. Our support team replies in Urdu or English on WhatsApp, and you can switch the main pages to Urdu with the language button at the top.'],
-];
 
 export function Help() {
   const [open, setOpen] = useState<number | null>(0);
-  useSeo({ title: 'Help Center – Payments, Orders, Fees & Refunds', description: 'Answers about payments, the money-back guarantee, fees, payouts and verification on HN Creative Agency.', path: '/help',
+  useSeo({ title: 'Help Center – Payments, Orders, Fees & Refunds', description: 'Answers about payments, the money-back guarantee, fees, payouts and verification on HN Creative.', path: '/help',
     jsonLd: { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: FAQS.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) } });
   return (
     <div className="mx-auto max-w-3xl px-4 py-14 sm:px-6">
@@ -173,7 +160,7 @@ export function Terms() {
   useSeo({ title: 'Terms & Conditions', path: '/terms' });
   return (
     <Doc title="Terms & Conditions" updated={UPDATED}>
-      <p>These terms govern your use of the HN Creative Agency marketplace ("Platform"), operated by HN Creative Agency, Lahore, Pakistan. By creating an account you agree to them.</p>
+      <p>These terms govern your use of the HN Creative marketplace ("Platform"), operated by HN Creative Agency, Lahore, Pakistan. By creating an account you agree to them.</p>
       <h2>1. Accounts</h2>
       <ul><li>You must provide accurate information and keep your password secure.</li><li>Each person may hold one account. You may register as a client or a freelancer.</li><li>We may suspend accounts that break these terms, including attempts at fraud or off-platform payment.</li></ul>
       <h2>2. Orders</h2>
@@ -185,7 +172,7 @@ export function Terms() {
       <h2>5. Content and intellectual property</h2>
       <ul><li>Unless agreed otherwise, ownership of final deliverables transfers to the client once the order is completed and paid.</li><li>Freelancers must only deliver work they have the right to use.</li></ul>
       <h2>6. Disputes</h2>
-      <p>Either party may open a dispute on a paid, in-progress order. Our team reviews the order history and messages and may resume the order, have it completed by HN’s agency team, complete it, or cancel and refund it. Our decision on the Platform is final, without limiting your legal rights.</p>
+      <p>Either party may open a dispute on a paid, in-progress order. Our team reviews the order history and messages and may resume the order, have it completed by HN Creative Agency’s team, complete it, or cancel and refund it. Our decision on the Platform is final, without limiting your legal rights.</p>
       <h2>7. Prohibited use</h2>
       <ul><li>Illegal, misleading, hateful or adult content.</li><li>Harassment, spam, or sharing contact details to avoid fees.</li><li>Fake reviews or manipulation of ratings.</li></ul>
       <h2>8. Contact</h2>
@@ -219,7 +206,7 @@ export function RefundPolicy() {
       <h2>Before payment</h2>
       <p>Either party can cancel an unpaid order at any time from the order page.</p>
       <h2>After payment</h2>
-      <ul><li>If the freelancer declines the order, it is cancelled and a full refund is issued.</li><li>If work is not delivered, is late, or does not match the agreed scope, open a dispute from the order page.</li><li>Our team reviews the case and may resume the order, have HN’s agency team complete it at no extra cost, or cancel it with a full or partial refund.</li><li>If an order is delivered after its due date, the client automatically receives a credit for a future order.</li></ul>
+      <ul><li>If the freelancer declines the order, it is cancelled and a full refund is issued.</li><li>If work is not delivered, is late, or does not match the agreed scope, open a dispute from the order page.</li><li>Our team reviews the case and may resume the order, have HN Creative Agency’s team complete it at no extra cost, or cancel it with a full or partial refund.</li><li>If an order is delivered after its due date, the client automatically receives a credit for a future order.</li></ul>
       <h2>After completion</h2>
       <p>Completed orders are not refundable, because the client has approved the delivery (or did not respond within the auto-complete period).</p>
       <h2>How refunds are paid</h2>

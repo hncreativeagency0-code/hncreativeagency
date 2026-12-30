@@ -192,7 +192,7 @@ function AccountTab() {
       </Card>
       <Card className="space-y-4 p-6">
         <h3 className="font-heading font-semibold">Private contact details</h3>
-        <p className="text-sm text-muted">Only you and HN admins can see these. Never share contact details in chat to avoid platform rules.</p>
+        <p className="text-sm text-muted">Only you and HN Creative admins can see these. Never share contact details in chat to avoid platform rules.</p>
         <div className="grid gap-4 sm:grid-cols-2">
           <Input label="Phone" value={priv.phone} onChange={(e) => setPriv({ ...priv, phone: e.target.value })} maxLength={30} />
           <Input label="WhatsApp" value={priv.whatsapp} onChange={(e) => setPriv({ ...priv, whatsapp: e.target.value })} maxLength={30} />

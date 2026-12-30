@@ -229,7 +229,7 @@ export default function Agency() {
           ) : (
             <Card className="mx-auto mt-10 max-w-2xl p-8 text-center">
               <p className="font-heading font-semibold">Reviews appear here after real orders</p>
-              <p className="mt-1 text-sm text-muted">Every review on HN comes from a completed, paid order. Be one of our first clients and get 10% off with code WELCOME10.</p>
+              <p className="mt-1 text-sm text-muted">Every review on HN Creative comes from a completed, paid order. Be one of our first clients and get 10% off with code WELCOME10.</p>
             </Card>
           )}
         </div>
@@ -239,7 +239,7 @@ export default function Agency() {
       <section className="mx-auto max-w-7xl px-4 py-20 sm:px-6">
         <div className="grid items-start gap-10 lg:grid-cols-[340px_1fr]">
           <div className="text-center lg:sticky lg:top-24">
-            <LegacyImg src="/assets/images/image.png" alt="Haseeb Noor, CEO & Founder of HN Creative Agency" className="mx-auto aspect-square w-full max-w-xs rounded-3xl object-cover shadow-card" />
+            <LegacyImg src="/assets/images/image.png" alt="Haseeb Noor, CEO & Founder of HN Creative Agency" className="mx-auto aspect-square w-full max-w-xs rounded-3xl object-cover object-top shadow-card" />
             <h3 className="mt-4 font-heading text-xl font-semibold">Haseeb Noor</h3>
             <p className="text-sm text-muted">CEO & Founder</p>
             <div className="mt-3 flex justify-center gap-2">
@@ -275,7 +275,7 @@ export default function Agency() {
       {/* Pricing */}
       <section id="pricing" className="bg-surface py-20 dark:bg-navy-950/40">
         <div className="mx-auto max-w-5xl px-4 sm:px-6">
-          <SectionTitle eyebrow="Agency packages" title="Choose your package" sub="Managed by HN’s in-house team. All prices in PKR, one-time unless stated. For single tasks, browse the marketplace." />
+          <SectionTitle eyebrow="Agency packages" title="Choose your package" sub="Managed by HN Creative Agency’s in-house team. All prices in PKR, one-time unless stated. For single tasks, browse the marketplace." />
           <div className="mt-12 grid gap-5 md:grid-cols-2 lg:grid-cols-4">
             {AGENCY_PLANS.map((pl) => (
               <Card key={pl.id} className={cn('flex flex-col p-6', pl.hot && 'border-brand ring-2 ring-brand')}>
