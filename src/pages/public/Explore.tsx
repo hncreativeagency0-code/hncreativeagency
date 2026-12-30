@@ -157,7 +157,7 @@ export default function Explore() {
 
 export function Freelancers() {
   const [params, setParams] = useSearchParams();
-  useSeo({ title: 'Hire Pakistani Freelancers', description: 'Browse verified Pakistani designers, video editors, developers and marketers. Compare ratings, portfolios and PKR prices.', path: '/freelancers' });
+  useSeo({ title: 'Hire Freelancers in Pakistan', description: 'Browse verified Pakistani designers, video editors, developers and marketers. Compare ratings, portfolios and PKR prices.', path: '/freelancers' });
   const [term, setTerm] = useState(params.get('q') ?? '');
   const page = Number(params.get('page') ?? 0);
   const set = (k: string, v: string | null) => {
