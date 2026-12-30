@@ -1,0 +1,25 @@
+name: Rename brand
+on:
+  push:
+    branches: [temp-rename]
+permissions:
+  contents: write
+jobs:
+  rename:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Change brand name to HN Creative on a new branch
+        env:
+          TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          git clone -q --branch main "https://x-access-token:${TOKEN}@github.com/${GITHUB_REPOSITORY}.git" site
+          cd site
+          sed -i 's/HN Creative Agency is our full-service agency in Lahore\./HN Creative also has its own full-service team in Lahore./' src/pages/public/Trust.tsx
+          sed -i 's/HN Creative, our marketplace, extends/Our marketplace extends/' src/pages/public/StaticPages.tsx
+          grep -rlI 'HN Creative Agency' src functions index.html public | xargs sed -i 's/HN Creative Agency/HN Creative/g'
+          git config user.name "HN Creative"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout -q -b name-hn-creative
+          git commit -q -am "Use the name HN Creative everywhere"
+          git push -q origin name-hn-creative
