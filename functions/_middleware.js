@@ -7,11 +7,14 @@
      VITE_SUPABASE_URL, VITE_SUPABASE_ANON_KEY   (public, read-only anon key)
    Optional: VITE_SITE_URL (defaults to the request origin). */
 
+import { bodyFor, contentMeta } from '../src/lib/serverSeo.js';
+
+const MOVED = { '/agency': '/studio', '/fees': '/pricing', '/money-back-guarantee': '/guarantee', '/portfolio': '/case-studies' };
 const STATIC = {
   '/': ['Pakistan’s Professional & Secure Freelance Marketplace', 'Hire verified Pakistani freelancers for logos, websites, video editing, social media and ads. Pay with JazzCash, Easypaisa or bank transfer. Work done or your money back.'],
   '/explore': ['Explore Freelance Services in Pakistan', 'Browse logo design, websites, video editing, social media and ads services with clear PKR packages.'],
-  '/freelancers': ['Hire Pakistani Freelancers', 'Browse verified Pakistani designers, video editors, developers and marketers.'],
-  '/jobs': ['Freelance Requests from Pakistani Clients', 'Open requests from clients in Pakistan. Send a proposal in minutes.'],
+  '/freelancers': ['Hire Freelancers in Pakistan', 'Browse verified Pakistani designers, video editors, developers and marketers.'],
+  '/jobs': ['Freelance Jobs in Pakistan – Requests from Local Clients', 'Find freelance work from clients in Pakistan: logos, websites, videos, social media and ads. Send a proposal and get paid in PKR.'],
   '/post-request': ['Post a Request – Get Proposals from Freelancers', 'Describe what you need and get proposals with prices in PKR. Free to post.'],
   '/studio': ['Creative Team in Lahore – Branding, Websites & Marketing in PKR', 'HN Creative’s in-house team handles branding, websites, social media and ads. Packages from PKR 3,000.'],
   '/pricing': ['Pricing & Fees – Lower Fees than Fiverr', 'Freelancers keep 90% of every order. No client fee on orders up to PKR 5,000.'],
@@ -26,6 +29,9 @@ const STATIC = {
   '/contact': ['Contact Us – WhatsApp, Email & Office in Lahore', 'Talk to us in Urdu or English on WhatsApp or by email.'],
   '/how-it-works': ['How It Works – Hire or Sell Safely', 'Find a freelancer, pay safely, approve the delivery — or get your money back.'],
   '/help': ['Help Center', 'Answers about payments, fees, payouts, refunds and verification.'],
+  '/terms': ['Terms & Conditions', 'The rules for clients and freelancers using HN Creative.'],
+  '/privacy': ['Privacy Policy', 'How HN Creative collects, uses and protects your information.'],
+  '/refund-policy': ['Refund & Cancellation Policy', 'When and how HN Creative refunds an order.'],
 };
 const BRAND = 'HN Creative';
 const esc = (s) => String(s ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
@@ -56,8 +62,7 @@ async function metaFor(path, env) {
     if (j) return { title: j.title, description: clip(j.description) };
   }
   if ((m = path.match(/^\/(services|blog)\/([a-z0-9-]+)$/))) {
-    const words = m[2].replace(/-/g, ' ').replace(/\b\w/g, (c) => c.toUpperCase());
-    return { title: m[1] === 'services' ? `${words} in Pakistan` : words, description: STATIC['/'][1], type: m[1] === 'blog' ? 'article' : 'website' };
+    return contentMeta(m[1], m[2]);
   }
   return null;
 }
@@ -65,6 +70,8 @@ async function metaFor(path, env) {
 export async function onRequest(context) {
   const { request, env, next } = context;
   const url = new URL(request.url);
+  const path = url.pathname.replace(/\/$/, '') || '/';
+  if (MOVED[path]) return Response.redirect(`${url.origin}${MOVED[path]}${url.search}`, 301);
   const res = await next();
   const type = res.headers.get('content-type') || '';
   if (request.method !== 'GET' || !type.includes('text/html')) return res;
@@ -72,8 +79,8 @@ export async function onRequest(context) {
     const r = new Response(res.body, res); r.headers.set('X-Robots-Tag', 'noindex'); return r;
   }
   let meta = null;
-  try { meta = await metaFor(url.pathname.replace(/\/$/, '') || '/', env); } catch { meta = null; }
-  if (!meta) return res;
+  try { meta = await metaFor(path, env); } catch { meta = null; }
+  if (!meta) return /^\/(services|blog)\//.test(path) ? new Response(res.body, { status: 404, headers: res.headers }) : res;
   const site = (env.VITE_SITE_URL || url.origin).replace(/\/$/, '');
   const title = `${meta.title} | ${BRAND}`;
   const img = meta.image || `${site}/og-image.jpg`;
@@ -95,5 +102,6 @@ export async function onRequest(context) {
     .on('meta[name^="twitter:"]', { element(e) { e.remove(); } })
     .on('link[rel="canonical"]', { element(e) { e.remove(); } })
     .on('head', { element(e) { e.append(tags, { html: true }); } })
+    .on('#root', { element(e) { e.setInnerContent(bodyFor(path, meta), { html: true }); } })
     .transform(res);
 }
