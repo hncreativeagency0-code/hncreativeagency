@@ -94,7 +94,7 @@ export function Pricing() {
       </section>
 
       <section className="mx-auto max-w-6xl px-4 py-14 sm:px-6">
-        <SectionTitle title="Typical package prices" sub="Recommended starting prices on HN Creative. Each freelancer sets their own prices; agency packages are on the Agency page." />
+        <SectionTitle title="Typical package prices" sub="Recommended starting prices on HN Creative. Each freelancer sets their own prices; HN Creative packages are on the HN Creative team page." />
         <div className="mt-10 space-y-10">
           {SERVICES.map((sv) => (
             <div key={sv.slug}>
@@ -103,7 +103,7 @@ export function Pricing() {
             </div>
           ))}
         </div>
-        <div className="mt-12 flex flex-wrap justify-center gap-3"><ButtonLink to="/explore" size="lg">Browse services</ButtonLink><ButtonLink to="/agency#pricing" size="lg" variant="outline">Agency packages</ButtonLink></div>
+        <div className="mt-12 flex flex-wrap justify-center gap-3"><ButtonLink to="/explore" size="lg">Browse services</ButtonLink><ButtonLink to="/studio#pricing" size="lg" variant="outline">HN Creative packages</ButtonLink></div>
       </section>
 
       <section className="mx-auto max-w-3xl px-4 pb-10 sm:px-6">
@@ -147,7 +147,7 @@ export function Guarantee() {
             </ul>
           </Card>
           <Card className="border-brand/40 p-7">
-            <h2 className="flex items-center gap-2 font-heading text-xl font-semibold"><Users className="h-5 w-5 text-brand" />Or our agency team finishes it</h2>
+            <h2 className="flex items-center gap-2 font-heading text-xl font-semibold"><Users className="h-5 w-5 text-brand" />Or the HN Creative team finishes it</h2>
             <p className="mt-4 text-sm text-muted">HN Creative also has its own full-service team in Lahore. If a freelancer can’t complete your order, we can offer to have our in-house team finish it at no extra cost — you choose between that and a refund.</p>
           </Card>
           <Card className="p-7">

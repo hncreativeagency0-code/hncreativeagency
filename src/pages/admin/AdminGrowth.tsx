@@ -14,7 +14,7 @@ import { JOB_SELECT, budgetLabel } from '@/pages/public/Jobs';
 import { waLink } from '@/lib/site';
 
 /* ---------------- Leads: consultations, managed projects, agency packages ---------------- */
-const LEAD_KIND: Record<Lead['kind'], string> = { consultation: 'Consultation', managed_project: 'Managed project', agency_package: 'Agency package' };
+const LEAD_KIND: Record<Lead['kind'], string> = { consultation: 'Consultation', managed_project: 'Managed project', agency_package: 'HN Creative package' };
 const LEAD_TONE = { new: 'amber', contacted: 'sky', won: 'green', lost: 'slate' } as const;
 export function AdminLeads() {
   const [kind, setKind] = useState<'all' | Lead['kind']>('all');
@@ -34,7 +34,7 @@ export function AdminLeads() {
   if (error) return <ErrorBox message={error} onRetry={reload} />;
   return (
     <div>
-      <PageHeader title="Leads & bookings" subtitle="Free consultations, managed-project requests, agency package enquiries and contact messages." />
+      <PageHeader title="Leads & bookings" subtitle="Free consultations, managed-project requests, HN Creative package enquiries and contact messages." />
       <div className="mb-4 flex flex-wrap items-center gap-3">
         <Tabs value={kind} onChange={setKind} tabs={[{ value: 'all', label: 'All' }, { value: 'consultation', label: 'Consultations' }, { value: 'managed_project', label: 'Managed' }, { value: 'agency_package', label: 'Packages' }]} />
         <Tabs value={status} onChange={setStatus} tabs={[{ value: 'open', label: 'Open' }, { value: 'all', label: 'All statuses' }]} />

@@ -55,7 +55,7 @@ function ClientDashboard() {
       <div className="mb-6 grid gap-4 md:grid-cols-3">
         {[
           { to: '/post-request', i: FileText, t: 'Post a request', d: 'Get proposals from freelancers' },
-          { to: '/agency#pricing', i: Briefcase, t: 'Hire the agency', d: 'Managed packages from PKR 3,000' },
+          { to: '/studio#pricing', i: Briefcase, t: 'Hire HN Creative', d: 'Managed packages from PKR 3,000' },
           { to: '/app/settings?tab=referrals', i: Gift, t: 'Invite a friend', d: 'You both get a credit' },
         ].map((x) => (
           <Link key={x.to} to={x.to} className="group flex items-center gap-3 rounded-2xl border border-slate-200 bg-white p-4 transition hover:border-brand dark:border-navy-700 dark:bg-navy-800">

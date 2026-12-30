@@ -64,7 +64,7 @@ export const POSTS: BlogPost[] = [
         'How many rounds of changes are included?',
         'What happens if the deadline is missed?',
       ] },
-      { h: 'A safer way to hire', p: ['On HN Creative, website packages start at PKR 15,000 for a landing page. Payments are protected until you approve the delivery, late deliveries earn an automatic credit, and our agency team can take over if a freelancer cannot finish.'] },
+      { h: 'A safer way to hire', p: ['On HN Creative, website packages start at PKR 15,000 for a landing page. Payments are protected until you approve the delivery, late deliveries earn an automatic credit, and the HN Creative team can take over if a freelancer cannot finish.'] },
     ],
   },
   {
@@ -128,8 +128,8 @@ export const POSTS: BlogPost[] = [
         'Use a platform that holds the payment until you approve the delivery.',
         'Keep all communication in one place so there is a record if something goes wrong.',
       ] },
-      { h: 'If something goes wrong', p: ['Raise the problem early and politely. If there is still no progress, use the platform’s dispute process. On HN Creative, our team reviews the order history and either gets the work completed — sometimes by our own agency team — or refunds you.'] },
-      { h: 'Why we built HN Creative', p: ['HN Creative started as a design and marketing agency in Lahore. We built the marketplace so Pakistani businesses can hire freelancers with local payments, low fees, Urdu support and a simple promise: work done, or your money back.'] },
+      { h: 'If something goes wrong', p: ['Raise the problem early and politely. If there is still no progress, use the platform’s dispute process. On HN Creative, our team reviews the order history and either gets the work completed — sometimes by our own team — or refunds you.'] },
+      { h: 'Why we built HN Creative', p: ['HN Creative started as a design and marketing team in Lahore. We built the marketplace so Pakistani businesses can hire freelancers with local payments, low fees, Urdu support and a simple promise: work done, or your money back.'] },
     ],
   },
 ];

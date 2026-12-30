@@ -13,7 +13,7 @@ const today = new Date().toISOString().slice(0, 10);
 
 const urls = [
   ['/', '1.0', 'daily'], ['/explore', '0.9', 'daily'], ['/services', '0.8', 'weekly'], ['/jobs', '0.7', 'daily'], ['/freelancers', '0.7', 'daily'],
-  ['/agency', '0.8', 'monthly'], ['/pricing', '0.8', 'monthly'], ['/guarantee', '0.7', 'monthly'], ['/trust-safety', '0.6', 'monthly'],
+  ['/studio', '0.8', 'monthly'], ['/pricing', '0.8', 'monthly'], ['/guarantee', '0.7', 'monthly'], ['/trust-safety', '0.6', 'monthly'],
   ['/post-request', '0.6', 'monthly'], ['/managed-projects', '0.6', 'monthly'], ['/book-consultation', '0.6', 'monthly'], ['/case-studies', '0.6', 'monthly'],
   ['/blog', '0.7', 'weekly'], ['/about', '0.5', 'monthly'], ['/contact', '0.5', 'monthly'], ['/how-it-works', '0.5', 'monthly'], ['/help', '0.5', 'monthly'],
   ['/terms', '0.2', 'yearly'], ['/privacy', '0.2', 'yearly'], ['/refund-policy', '0.3', 'yearly'],
