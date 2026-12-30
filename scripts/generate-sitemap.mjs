@@ -39,4 +39,7 @@ if (env.VITE_SUPABASE_URL && env.VITE_SUPABASE_ANON_KEY && !/YOUR-PROJECT/.test(
 const xml = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map((u) => `  <url><loc>${SITE}${u.loc}</loc><lastmod>${u.lastmod}</lastmod><changefreq>${u.changefreq}</changefreq><priority>${u.priority}</priority></url>`).join('\n')}\n</urlset>\n`;
 fs.mkdirSync(path.dirname(out), { recursive: true });
 fs.writeFileSync(out, xml);
+// robots.txt must point to the sitemap on this site's own address.
+const robots = path.join(path.dirname(out), 'robots.txt');
+if (fs.existsSync(robots)) fs.writeFileSync(robots, fs.readFileSync(robots, 'utf8').replace(/^Sitemap:.*$/m, `Sitemap: ${SITE}/sitemap.xml`));
 console.log(`sitemap.xml: ${urls.length} URLs → ${path.relative(root, out)}`);
