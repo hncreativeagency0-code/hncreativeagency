@@ -1,0 +1,28 @@
+name: Unpack v1.5
+on:
+  push:
+    branches: [temp-upload]
+permissions:
+  contents: write
+jobs:
+  unpack:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Replace code with the v1.5 zip on a new branch
+        env:
+          TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          URL="https://x-access-token:${TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
+          git clone -q --branch temp-upload "$URL" up
+          git clone -q --branch main "$URL" site
+          echo "1a8524b75ea21a34ac31072f0bd0e3861b3124b7b6e4cfef04389535094737bd  up/hn-marketplace-v1.5.zip" | sha256sum -c -
+          unzip -q up/hn-marketplace-v1.5.zip -d new
+          rsync -a --delete --exclude=.git new/hn-marketplace/ site/
+          cd site
+          git config user.name "HN Creative Agency"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout -q -b update-v1.5
+          git add -A
+          git commit -q -m "Replace site code with HN Creative v1.5"
+          git push -q origin update-v1.5
