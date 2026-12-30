@@ -517,9 +517,9 @@ export function YourWay() {
             <Link to="/post-request" className="mt-5 inline-flex items-center gap-1 text-sm font-semibold text-navy hover:text-brand dark:text-white">Post a request<ArrowRight className="h-4 w-4" /></Link>
           </div>
           <div className="rounded-2xl bg-slate-100 p-6 dark:bg-navy-800">
-            <p className="flex items-center gap-2 font-semibold text-navy dark:text-white"><Briefcase className="h-5 w-5" />Hire the Agency</p>
+            <p className="flex items-center gap-2 font-semibold text-navy dark:text-white"><Briefcase className="h-5 w-5" />Hire HN Creative</p>
             <p className="mt-1 text-sm text-muted">HN Creative manages your whole project with one dedicated project manager.</p>
-            <Link to="/agency#pricing" className="mt-5 inline-flex items-center gap-1 text-sm font-semibold text-navy hover:text-brand dark:text-white">Agency packages<ArrowRight className="h-4 w-4" /></Link>
+            <Link to="/studio#pricing" className="mt-5 inline-flex items-center gap-1 text-sm font-semibold text-navy hover:text-brand dark:text-white">HN Creative packages<ArrowRight className="h-4 w-4" /></Link>
           </div>
         </div>
         <p className="mt-6 flex flex-wrap items-center justify-center gap-x-4 gap-y-2 text-sm text-muted">

@@ -26,16 +26,16 @@ export function About() {
   const c = useSiteContact();
   const co = s?.company_info;
   const hasCo = !!(co && (co.legal_name || co.registration || co.ntn));
-  useSeo({ title: 'About Us – A Lahore Creative Agency Building Pakistan’s Freelance Marketplace', description: 'HN Creative is a Lahore-based creative agency. Our marketplace lets Pakistani businesses hire verified freelancers with local payments and a money-back guarantee.', path: '/about', jsonLd: orgJsonLd() });
+  useSeo({ title: 'About Us – A Lahore Creative Team Building Pakistan’s Freelance Marketplace', description: 'HN Creative is a Lahore-based creative team. Our marketplace lets Pakistani businesses hire verified freelancers with local payments and a money-back guarantee.', path: '/about', jsonLd: orgJsonLd() });
   return (
     <div>
       <section className="mx-auto grid max-w-6xl items-center gap-10 px-4 py-16 sm:px-6 lg:grid-cols-2">
         <div>
           <span className="text-sm font-semibold uppercase tracking-wider text-brand">About us</span>
-          <h1 className="mt-2 font-heading text-4xl font-semibold text-navy dark:text-white">A creative agency that opened its doors to independent talent</h1>
-          <p className="mt-4 leading-relaxed text-muted">HN Creative started as a full-service digital agency in Lahore, helping brands establish a strong online presence through strategic design, development, branding, and marketing.</p>
-          <p className="mt-3 leading-relaxed text-muted">Our marketplace extends that mission for Pakistan: clients hire skilled freelancers directly with clear PKR packages, low fees, real reviews, local payments (JazzCash, Easypaisa, Raast, bank transfer) and a simple promise — work done or your money back. Our agency team stays available for fully managed projects and as a backup when a freelancer can’t finish.</p>
-          <div className="mt-6 flex gap-3"><ButtonLink to="/explore">Explore services</ButtonLink><ButtonLink to="/agency" variant="outline">Meet the agency</ButtonLink></div>
+          <h1 className="mt-2 font-heading text-4xl font-semibold text-navy dark:text-white">A creative team that opened its doors to independent talent</h1>
+          <p className="mt-4 leading-relaxed text-muted">HN Creative started as a full-service digital team in Lahore, helping brands establish a strong online presence through strategic design, development, branding, and marketing.</p>
+          <p className="mt-3 leading-relaxed text-muted">Our marketplace extends that mission for Pakistan: clients hire skilled freelancers directly with clear PKR packages, low fees, real reviews, local payments (JazzCash, Easypaisa, Raast, bank transfer) and a simple promise — work done or your money back. The HN Creative team stays available for fully managed projects and as a backup when a freelancer can’t finish.</p>
+          <div className="mt-6 flex gap-3"><ButtonLink to="/explore">Explore services</ButtonLink><ButtonLink to="/studio" variant="outline">Meet the team</ButtonLink></div>
         </div>
         <LegacyImg src="/assets/images/image.png" alt="Haseeb Noor, CEO & Founder" className="mx-auto aspect-square w-full max-w-sm rounded-3xl object-cover object-top shadow-card" />
       </section>
@@ -56,7 +56,7 @@ export function About() {
             <LegacyImg src="/assets/images/image.png" alt="Haseeb Noor" className="h-16 w-16 rounded-2xl object-cover object-top" />
             <div><p className="font-semibold">Haseeb Noor</p><p className="text-sm text-muted">CEO & Founder</p></div>
           </div>
-          <p className="mt-4 text-sm text-muted">Our in-house designers, developers and marketers work from Lahore. Team photos are added here as members join the agency.</p>
+          <p className="mt-4 text-sm text-muted">Our in-house designers, developers and marketers work from Lahore. Team photos are added here as members join the team.</p>
         </Card>
         <Card className="p-6">
           <h2 className="flex items-center gap-2 font-heading text-lg font-semibold"><Building2 className="h-5 w-5 text-brand" />Company details</h2>

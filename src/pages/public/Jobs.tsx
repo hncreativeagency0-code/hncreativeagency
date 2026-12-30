@@ -239,7 +239,7 @@ export function PostRequest() {
         </Card>
         <Card className={cn('p-5 text-sm')}>
           <p className="font-heading font-semibold">Prefer a team to handle it?</p>
-          <p className="mt-1 text-muted">Our agency can manage the whole project with one project manager.</p>
+          <p className="mt-1 text-muted">The HN Creative team can manage the whole project with one project manager.</p>
           <ButtonLink to="/managed-projects" variant="outline" size="sm" className="mt-3">Managed projects</ButtonLink>
         </Card>
       </aside>

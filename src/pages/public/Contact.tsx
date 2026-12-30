@@ -66,7 +66,7 @@ export default function Contact() {
     <div className="mx-auto max-w-6xl px-4 py-14 sm:px-6">
       <div className="mx-auto max-w-2xl text-center">
         <h1 className="font-heading text-4xl font-semibold text-navy dark:text-white">Contact us</h1>
-        <p className="mt-3 text-muted">Questions about an order, the marketplace, or an agency project? WhatsApp is fastest — we reply in Urdu or English.</p>
+        <p className="mt-3 text-muted">Questions about an order, the marketplace, or a managed project? WhatsApp is fastest — we reply in Urdu or English.</p>
         <div className="mt-6 flex flex-wrap justify-center gap-3">
           <a href={waLink(c.whatsapp, 'Assalam o Alaikum! I have a question.')} target="_blank" rel="noopener noreferrer" onClick={() => track('contact', { method: 'whatsapp' })}
             className="inline-flex h-12 items-center gap-2 rounded-xl bg-[#25D366] px-6 font-semibold text-white shadow-sm hover:brightness-95"><MessageCircle className="h-5 w-5" />Chat on WhatsApp</a>

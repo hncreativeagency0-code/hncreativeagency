@@ -118,7 +118,7 @@ export function CaseStudies() {
           <BookOpen className="mx-auto h-8 w-8 text-brand" />
           <p className="mt-3 font-heading text-lg font-semibold">Detailed case studies are on their way</p>
           <p className="mx-auto mt-1 max-w-xl text-sm text-muted">We only publish a case study — with before/after images and results — once the client has approved it. Want your project featured? Ask us about a discount when you book.</p>
-          <div className="mt-5 flex flex-wrap justify-center gap-3"><ButtonLink to="/book-consultation">Book a free consultation</ButtonLink><ButtonLink to="/agency#pricing" variant="outline">Agency packages</ButtonLink></div>
+          <div className="mt-5 flex flex-wrap justify-center gap-3"><ButtonLink to="/book-consultation">Book a free consultation</ButtonLink><ButtonLink to="/studio#pricing" variant="outline">HN Creative packages</ButtonLink></div>
         </Card>
       )}
       <h2 className="mt-16 text-center font-heading text-2xl font-semibold">Studio samples</h2>
@@ -138,10 +138,10 @@ export function CaseStudies() {
 
 /* --------------------------------- Services --------------------------------- */
 export function Services() {
-  useSeo({ title: 'Services – Logo, Website, Video, Social Media & Ads in PKR', description: 'Browse popular services with clear PKR starting prices. Hire verified Pakistani freelancers or our in-house agency team.', path: '/services' });
+  useSeo({ title: 'Services – Logo, Website, Video, Social Media & Ads in PKR', description: 'Browse popular services with clear PKR starting prices. Hire verified Pakistani freelancers or our in-house team.', path: '/services' });
   return (
     <div className="mx-auto max-w-6xl px-4 py-14 sm:px-6">
-      <SectionTitle eyebrow="Services" title="What can we help you with?" sub="Clear PKR starting prices. Hire a freelancer, post a request, or let our agency manage it." />
+      <SectionTitle eyebrow="Services" title="What can we help you with?" sub="Clear PKR starting prices. Hire a freelancer, post a request, or let the HN Creative team manage it." />
       <div className="mt-12 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
         {SERVICES.map((s) => (
           <Link key={s.slug} to={`/services/${s.slug}`} className="group">
@@ -215,8 +215,8 @@ export function ServicePage() {
           {gigs.data?.map((g) => <GigCard key={g.id} gig={g} favorite={fav.ids.has(g.id)} onToggleFavorite={() => fav.toggle(g.id)} />)}
         </div>
         {!gigs.loading && !gigs.data?.length && (
-          <EmptyState icon={Users} title="New freelancers are joining" text="Post a request and get proposals, or let our agency team handle it for you."
-            action={<div className="flex flex-wrap justify-center gap-2"><ButtonLink to="/post-request">Post a request</ButtonLink><ButtonLink to="/agency#pricing" variant="outline">Hire the agency</ButtonLink></div>} />
+          <EmptyState icon={Users} title="New freelancers are joining" text="Post a request and get proposals, or let the HN Creative team handle it for you."
+            action={<div className="flex flex-wrap justify-center gap-2"><ButtonLink to="/post-request">Post a request</ButtonLink><ButtonLink to="/studio#pricing" variant="outline">Hire HN Creative</ButtonLink></div>} />
         )}
       </section>
       <section className="mx-auto max-w-3xl px-4 py-12 sm:px-6">
@@ -247,7 +247,7 @@ export function ManagedProjects() {
           <div>
             <span className="rounded-full bg-white/10 px-3 py-1 text-xs font-semibold text-brand-200">Managed project</span>
             <h1 className="mt-5 font-heading text-4xl font-bold sm:text-5xl">One project manager. One price. Guaranteed quality.</h1>
-            <p className="mt-5 text-lg text-slate-300">Bigger projects need more than one freelancer. An HN Creative project manager plans the work, picks the right people from our agency team and the marketplace, checks every delivery, and keeps you updated on WhatsApp.</p>
+            <p className="mt-5 text-lg text-slate-300">Bigger projects need more than one freelancer. An HN Creative project manager plans the work, picks the right people from the HN Creative team and the marketplace, checks every delivery, and keeps you updated on WhatsApp.</p>
             <ul className="mt-8 grid gap-3 sm:grid-cols-2">
               {[[ClipboardList, 'Written scope and timeline before you pay'], [Users, 'Designers, developers & marketers coordinated for you'], [MessagesSquare, 'Weekly updates in Urdu or English'], [ShieldCheck, 'Quality checked by HN Creative — or your money back']].map(([I, t]) => {
                 const Icon = I as typeof Users;
@@ -265,7 +265,7 @@ export function ManagedProjects() {
             <Card key={t} className="p-6"><span className="font-heading text-3xl font-bold text-brand">0{i + 1}</span><p className="mt-3 text-sm">{t}</p></Card>
           ))}
         </div>
-        <p className="mt-8 text-center text-sm text-muted">Looking for a ready-made bundle? See our <Link to="/agency#pricing" className="font-medium text-brand">agency packages</Link> from PKR 3,000.</p>
+        <p className="mt-8 text-center text-sm text-muted">Looking for a ready-made bundle? See our <Link to="/studio#pricing" className="font-medium text-brand">HN Creative packages</Link> from PKR 3,000.</p>
       </section>
     </div>
   );
@@ -281,7 +281,7 @@ export function Consultation() {
         <h1 className="mt-4 font-heading text-4xl font-bold text-navy dark:text-white">Book a free consultation</h1>
         <p className="mt-4 text-lg text-muted">Not sure what you need or what it should cost? Talk to our team on a call or WhatsApp — in Urdu or English. No obligation.</p>
         <ul className="mt-6 space-y-3 text-sm">
-          {['We understand your business and goals', 'You get a clear recommendation and PKR budget', 'Choose: hire a freelancer, an agency package, or a managed project'].map((t) => (
+          {['We understand your business and goals', 'You get a clear recommendation and PKR budget', 'Choose: hire a freelancer, an HN Creative package, or a managed project'].map((t) => (
             <li key={t} className="flex gap-2"><CheckCircle2 className="h-5 w-5 shrink-0 text-emerald-500" />{t}</li>
           ))}
         </ul>

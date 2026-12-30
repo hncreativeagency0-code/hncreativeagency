@@ -143,7 +143,7 @@ const publicLinks: { to: string; key: TKey }[] = [
   { to: '/explore', key: 'nav.explore' },
   { to: '/freelancers', key: 'nav.freelancers' },
   { to: '/jobs', key: 'nav.jobs' },
-  { to: '/agency', key: 'nav.agency' },
+  { to: '/studio', key: 'nav.agency' },
   { to: '/pricing', key: 'nav.pricing' },
 ];
 /** Second header row (like Fiverr's "Business essentials · All categories · …"). */
@@ -213,7 +213,7 @@ export function Navbar() {
         <div className="hidden lg:block"><CategoriesMenu /></div>
         <div className="hidden max-w-md flex-1 md:flex"><HeaderSearch /></div>
         <div className="ml-auto flex items-center gap-1">
-          <Link to="/agency" className={cn('hidden px-2.5 text-sm font-medium text-navy hover:text-brand dark:text-slate-200 xl:block', ur)}>Hire the Agency</Link>
+          <Link to="/studio" className={cn('hidden px-2.5 text-sm font-medium text-navy hover:text-brand dark:text-slate-200 xl:block', ur)}>Hire HN Creative</Link>
           <Link to="/register?role=freelancer" className={cn('hidden px-2.5 text-sm font-medium text-navy hover:text-brand dark:text-slate-200 xl:block', ur)}>Freelance on HN Creative</Link>
           <LangToggle className="hidden sm:inline-flex" />
           <ThemeToggle />
@@ -279,7 +279,7 @@ const FOOTER_COLS: [string, [string, string][]][] = [
   ['Categories', [['/services/logo-design', 'Logo Design'], ['/services/website-development', 'Website Development'], ['/services/video-editing', 'Video Editing'], ['/services/social-media-marketing', 'Social Media'], ['/services/ads-management', 'Ads Management'], ['/explore?q=Shopify', 'Shopify Stores'], ['/explore?q=voice', 'Voice-over & Audio'], ['/services', 'All services']]],
   ['For Clients', [['/how-it-works', 'How HN Creative works'], ['/explore', 'Explore services'], ['/freelancers', 'Find freelancers'], ['/post-request', 'Post a request'], ['/case-studies', 'Case studies'], ['/guarantee', 'Money-back guarantee']]],
   ['For Freelancers', [['/register?role=freelancer', 'Become a freelancer'], ['/register?role=freelancer', 'Founding Freelancer programme'], ['/jobs', 'Client requests'], ['/trust-safety#verification', 'Get verified'], ['/blog', 'Price guides & blog']]],
-  ['HN Creative', [['/agency', 'Our agency'], ['/agency#pricing', 'Agency packages'], ['/managed-projects', 'Managed projects'], ['/book-consultation', 'Free consultation']]],
+  ['HN Creative', [['/studio', 'Our team'], ['/studio#pricing', 'HN Creative packages'], ['/managed-projects', 'Managed projects'], ['/book-consultation', 'Free consultation']]],
   ['Company', [['/about', 'About us'], ['/contact', 'Contact'], ['/help', 'Help center'], ['/trust-safety', 'Trust & safety'], ['/pricing', 'Pricing & fees'], ['/terms', 'Terms of service'], ['/privacy', 'Privacy policy'], ['/refund-policy', 'Refund policy']]],
 ];
 

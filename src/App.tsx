@@ -105,7 +105,8 @@ export default function App() {
                 <Routes>
                   <Route element={<PublicLayout />}>
                     <Route index element={<Home />} />
-                    <Route path="agency" element={<Agency />} />
+                    <Route path="studio" element={<Agency />} />
+                    <Route path="agency" element={<Navigate to={{ pathname: '/studio', search: window.location.search, hash: window.location.hash }} replace />} />
                     <Route path="explore" element={<Explore />} />
                     <Route path="freelancers" element={<Freelancers />} />
                     <Route path="freelancers/:id" element={<FreelancerProfile />} />

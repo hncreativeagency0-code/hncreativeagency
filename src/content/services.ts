@@ -46,7 +46,7 @@ export const SERVICES: ServiceGuide[] = [
     description: 'Business websites, landing pages and Shopify stores built by verified Pakistani developers. Fixed PKR packages, mobile-friendly, SEO basics included.',
     intro: [
       'Get a fast, mobile-friendly website without paying agency overheads. Developers on HN Creative quote in PKR, show live examples and deliver in clear milestones.',
-      'Need more than a website? Our agency team can manage the project end-to-end with a single project manager.',
+      'Need more than a website? The HN Creative team can manage the project end-to-end with a single project manager.',
     ],
     tiers: [
       { name: 'Basic', price: 15000, includes: '1-page landing page · contact/WhatsApp button' },
@@ -110,7 +110,7 @@ export const SERVICES: ServiceGuide[] = [
     description: 'Facebook, Instagram, Google and TikTok ads run by experienced Pakistani marketers. Pixel setup, audience research and weekly reports in PKR packages.',
     intro: [
       'Turn ad spend into leads and sales. Marketers on HN Creative set up tracking properly, test creatives and report results every week.',
-      'Not sure where to start? Book a free consultation and our agency team will recommend a budget and channel.',
+      'Not sure where to start? Book a free consultation and the HN Creative team will recommend a budget and channel.',
     ],
     tiers: [
       { name: 'Basic', price: 8000, includes: '1 campaign setup · pixel check' },
