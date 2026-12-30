@@ -183,6 +183,7 @@ export function ServicePage() {
     ],
   } : { title: 'Service not found', noindex: true });
   if (!svc) return <NotFound />;
+  const guide = POSTS.find((p) => p.service === svc.slug);
   return (
     <div>
       <section className="bg-gradient-to-b from-brand-50 to-white dark:from-navy-950 dark:to-navy-900">
@@ -207,6 +208,7 @@ export function ServicePage() {
         <h2 className="font-heading text-2xl font-semibold">Price guide</h2>
         <p className="mt-1 mb-6 text-sm text-muted">Typical HN Creative packages. {svc.marketNote}</p>
         <TierGrid tiers={svc.tiers} monthly={svc.monthly} />
+        {guide && <p className="mt-6 text-sm"><Link to={`/blog/${guide.slug}`} className="font-medium text-brand hover:underline">{guide.title}</Link></p>}
       </section>
       <section className="mx-auto max-w-6xl px-4 py-6 sm:px-6">
         <h2 className="font-heading text-2xl font-semibold">Top {svc.name.toLowerCase()} freelancers</h2>
