@@ -1,7 +1,7 @@
 name: Remove agency wording
 on:
   push:
-    branches: [temp-rename]
+    branches: [temp-rename-1]
 permissions:
   contents: write
 jobs:
