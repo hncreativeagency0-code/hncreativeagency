@@ -423,7 +423,7 @@ export function ExpertsBanner() {
         <div>
           <h2 className="font-heading text-4xl font-normal leading-[1.1] sm:text-5xl">Grow your business with HN Creative’s experts</h2>
           <p className="mt-5 max-w-lg text-[15px] font-medium leading-relaxed text-white/90">
-            From your logo to your website and advertising, work with verified Pakistani experts from first brief to final delivery. Prefer a single team? HN Creative Agency manages the entire project for you.
+            From your logo to your website and advertising, work with verified Pakistani experts from first brief to final delivery. Prefer a single team? HN Creative manages the entire project for you.
           </p>
           <Link to="/explore" className="mt-7 inline-flex h-12 items-center rounded-lg bg-white px-6 text-[15px] font-semibold text-navy transition hover:bg-brand-50">Find Experts</Link>
         </div>
@@ -432,7 +432,7 @@ export function ExpertsBanner() {
           <div className="absolute left-[34%] top-0 h-[330px] w-[220px] overflow-hidden rounded-[28px] bg-[#0b2a6f] shadow-2xl ring-1 ring-white/10 sm:left-[18%] sm:w-[250px]">
             <picture>
               <source srcSet="/media/ceo.webp" type="image/webp" />
-              <img src="/media/ceo.jpg" alt="Haseeb Noor, CEO & Founder of HN Creative Agency" className="h-full w-full object-cover object-top" decoding="async" />
+              <img src="/media/ceo.jpg" alt="Haseeb Noor, CEO & Founder of HN Creative" className="h-full w-full object-cover object-top" decoding="async" />
             </picture>
             <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/80 via-black/40 to-transparent px-4 pb-4 pt-12">
               <p className="font-heading text-lg leading-tight">Haseeb Noor</p>
@@ -518,7 +518,7 @@ export function YourWay() {
           </div>
           <div className="rounded-2xl bg-slate-100 p-6 dark:bg-navy-800">
             <p className="flex items-center gap-2 font-semibold text-navy dark:text-white"><Briefcase className="h-5 w-5" />Hire the Agency</p>
-            <p className="mt-1 text-sm text-muted">HN Creative Agency manages your whole project with one dedicated project manager.</p>
+            <p className="mt-1 text-sm text-muted">HN Creative manages your whole project with one dedicated project manager.</p>
             <Link to="/agency#pricing" className="mt-5 inline-flex items-center gap-1 text-sm font-semibold text-navy hover:text-brand dark:text-white">Agency packages<ArrowRight className="h-4 w-4" /></Link>
           </div>
         </div>

@@ -83,8 +83,8 @@ export function AdminLeads() {
             </dl>
             {open.message && <p className="whitespace-pre-line rounded-xl bg-slate-50 p-3 dark:bg-navy-900">{open.message}</p>}
             <div className="flex flex-wrap gap-2">
-              <a href={`mailto:${open.email}?subject=${encodeURIComponent('HN Creative Agency — ' + LEAD_KIND[open.kind])}`} className="inline-flex h-9 items-center gap-1.5 rounded-xl border border-slate-300 px-3 font-medium dark:border-navy-700"><Mail className="h-4 w-4" />Email</a>
-              {open.phone && <a href={waLink(open.phone.replace(/^0/, '92').replace(/[^\d]/g, ''), `Assalam o Alaikum ${open.name}, this is HN Creative Agency about your ${LEAD_KIND[open.kind].toLowerCase()} request.`)} target="_blank" rel="noopener noreferrer" className="inline-flex h-9 items-center gap-1.5 rounded-xl bg-[#25D366] px-3 font-medium text-white"><MessageCircle className="h-4 w-4" />WhatsApp</a>}
+              <a href={`mailto:${open.email}?subject=${encodeURIComponent('HN Creative — ' + LEAD_KIND[open.kind])}`} className="inline-flex h-9 items-center gap-1.5 rounded-xl border border-slate-300 px-3 font-medium dark:border-navy-700"><Mail className="h-4 w-4" />Email</a>
+              {open.phone && <a href={waLink(open.phone.replace(/^0/, '92').replace(/[^\d]/g, ''), `Assalam o Alaikum ${open.name}, this is HN Creative about your ${LEAD_KIND[open.kind].toLowerCase()} request.`)} target="_blank" rel="noopener noreferrer" className="inline-flex h-9 items-center gap-1.5 rounded-xl bg-[#25D366] px-3 font-medium text-white"><MessageCircle className="h-4 w-4" />WhatsApp</a>}
             </div>
             <Textarea id="lead-note" label="Internal note" rows={3} value={note} onChange={(e) => setNote(e.target.value)} maxLength={2000} />
             <div className="flex flex-wrap gap-2">
