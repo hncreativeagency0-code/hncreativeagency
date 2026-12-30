@@ -1,7 +1,7 @@
 {
-  "name": "HN Creative Agency – Freelance Marketplace",
+  "name": "HN Creative – Freelance Marketplace",
   "short_name": "HN Creative",
-  "description": "Pakistan’s affordable, safe freelance marketplace. Work done or your money back.",
+  "description": "Pakistan’s professional, secure freelance marketplace. Work done or your money back.",
   "start_url": "/?source=pwa",
   "scope": "/",
   "display": "standalone",

@@ -1,4 +1,4 @@
-# HN Creative Agency — Marketplace
+# HN Creative — Freelance Marketplace
 
 **Design. Market. Grow.** A freelance marketplace (clients, freelancers, administrators) built on top of the original HN Creative Agency website, which now lives inside the app as the **Our Agency** page (`/agency`).
 
@@ -88,7 +88,7 @@ hn-marketplace/
 │  ├─ migrations/              schema, business functions, RLS/storage/realtime, default settings & categories
 │  ├─ functions/               turn-credentials, payment-webhook, send-email (Deno edge functions)
 │  ├─ admin/                   make_admin.sql, schedule_jobs.sql
-│  └─ tests/                   workflow.test.mjs
+│  └─ tests/                   workflow.test.mjs, owner.test.mjs
 ├─ docs/PAYMENTS.md            Pakistan gateway notes & manual-transfer operations
 └─ .env.example
 ```
@@ -126,13 +126,20 @@ This creates all tables, functions, policies, the six storage buckets, realtime 
 1. **Sign In / Providers → Email:** enable, and keep **Confirm email** ON.
 2. **URL Configuration:** Site URL = your live URL (e.g. `https://hncreativeagency.pages.dev`). Add Redirect URLs: `http://localhost:5173/**` and `https://YOUR-DOMAIN/**`.
 3. **Emails → SMTP:** Supabase's built-in mailer is rate-limited; connect your own SMTP (e.g. Resend, Zoho, Gmail Workspace) before launch.
-4. **Attack protection:** enable leaked-password protection and CAPTCHA if you see spam sign-ups.
+4. **Emails → Templates → Confirm signup:** paste `docs/email-confirm-signup.html` so the email shows the 6-digit code, and set the **Email OTP length to 6**. The site checks the code by itself when the last digit is entered; the link in the email works too.
+5. **Attack protection:** enable leaked-password protection and CAPTCHA if you see spam sign-ups.
 
 ### 4.5 Realtime
 Dashboard → **Realtime → Settings**: turn **off** "Allow public access" so channels require the authorization policies the migration created (typing, presence and call signalling are private).
 
 ### 4.6 Create the first admin (secure)
-Register on the site with your email → verify it → run `supabase/admin/make_admin.sql` in the SQL Editor (edit the email first). Nobody can become admin from the website.
+The **owner** (main admin, full control) is tied to one email address, set at the end of the *Owner* section in `supabase/migrations/20261224000007_owner_control.sql`.
+
+1. Keep **Authentication → Email → Confirm email ON**. With it off, anyone could register using the owner's address and become admin.
+2. Register on the site with the owner email and verify it. The account becomes admin by itself. No SQL needed.
+3. Turn on two-step login for it in **Settings → Security**.
+
+Only the owner can add or remove admins and change platform settings (fees, receiving accounts, automation). Nobody can demote or suspend the owner. To change the owner, run `select public.set_owner_email('new@email.com');` in the SQL Editor (see `supabase/admin/make_admin.sql`).
 
 Then in **Admin → Settings → Payment methods**, turn on the methods you accept and enter the receiving accounts (business IBAN, JazzCash/Easypaisa numbers, Raast ID). Clients only see methods that are switched on and filled in.
 
@@ -178,7 +185,7 @@ supabase functions deploy payment-webhook --no-verify-jwt
 
 ## 7. Email notifications (optional)
 ```bash
-supabase secrets set RESEND_API_KEY=... EMAIL_FROM="HN Creative Agency <notifications@yourdomain.com>" WEBHOOK_SECRET=$(openssl rand -hex 24) SITE_URL=https://your-domain
+supabase secrets set RESEND_API_KEY=... EMAIL_FROM="HN Creative <notifications@yourdomain.com>" WEBHOOK_SECRET=$(openssl rand -hex 24) SITE_URL=https://your-domain
 supabase functions deploy send-email --no-verify-jwt
 ```
 Then Dashboard → **Database → Webhooks → Create**: table `notifications`, event `INSERT`, type *Supabase Edge Function* → `send-email`, HTTP header `x-webhook-secret: <same WEBHOOK_SECRET>`. Users can opt out in Settings. (Verify your sending domain in Resend.)
@@ -217,7 +224,8 @@ Pages project → **Custom domains** → add `yourdomain.com` (and `www`). Then 
 | "permission denied for function …" | Expected for internal functions — call the public RPC instead. |
 | Uploads fail | Check file size/type limits in `supabase/migrations/…_security.sql` (storage buckets). |
 | Freelancer balance not moving to available | Opens of the wallet release cleared earnings; or enable cron (§4.7). Check `clearance_days`. |
-| Gig stuck "In review" | An admin approves it in Admin → Gigs, or turn off moderation in Admin → Settings. |
+| Gig stuck "In review" | It failed an automatic check (cover, category, “I will…” title of 25–90 characters, no phone/email/link) or was rejected before. Approve it in Admin → Gigs. |
+| Owner sees "Owner only" in Settings | The account's email must be the owner email and verified. Run the last query in `supabase/admin/make_admin.sql`. |
 
 ---
 

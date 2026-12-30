@@ -111,7 +111,7 @@ export default function GigDetail() {
   useEffect(() => { if (orderOpen) fetchPrice(coupon); else setPrice(null); }, [orderOpen, curPkg?.id]); // eslint-disable-line react-hooks/exhaustive-deps
   useSeo(gigData ? {
     title: `${gigData.title.replace(/^I will /i, '').replace(/^./, (c) => c.toUpperCase())} – from ${money(gigData.starting_price)}`,
-    description: `${gigData.description.slice(0, 120).replace(/\s+/g, ' ')}… By ${gigData.freelancer?.full_name ?? 'a verified freelancer'} on HN. Payment protected.`,
+    description: `${gigData.description.slice(0, 120).replace(/\s+/g, ' ')}… By ${gigData.freelancer?.full_name ?? 'a verified freelancer'} on HN Creative. Payment protected.`,
     path: `/gigs/${gigData.id}`, image: gigData.cover_url, type: 'product', noindex: gigData.status !== 'published',
     jsonLd: { '@context': 'https://schema.org', '@type': 'Product', name: gigData.title, description: gigData.description.slice(0, 300), image: gigData.cover_url && /^https?:/.test(gigData.cover_url) ? gigData.cover_url : undefined,
       brand: { '@type': 'Brand', name: SITE.name }, offers: { '@type': 'AggregateOffer', priceCurrency: 'PKR', lowPrice: gigData.starting_price, offerCount: allPkgs.length || 1 },

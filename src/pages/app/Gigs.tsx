@@ -63,7 +63,8 @@ export function MyGigs() {
 type PkgDraft = Omit<GigPackage, 'id' | 'gig_id'> & { id?: string; enabled: boolean };
 const emptyPkg = (tier: GigPackage['tier'], enabled: boolean): PkgDraft => ({ tier, name: tier[0].toUpperCase() + tier.slice(1), description: '', price: 0, delivery_days: 3, revisions: 1, features: [], enabled });
 
-export function GigEditor() {
+/** `admin`: an administrator adds or edits a gig on behalf of a freelancer. */
+export function GigEditor({ admin = false }: { admin?: boolean }) {
   const { id } = useParams();
   const isNew = !id;
   const { user, profile } = useAuth();
@@ -81,16 +82,28 @@ export function GigEditor() {
   const [pkgs, setPkgs] = useState<PkgDraft[]>([emptyPkg('basic', true), emptyPkg('standard', false), emptyPkg('premium', false)]);
   const [portfolio, setPortfolio] = useState<PortfolioItem[]>([]);
   const [helper, setHelper] = useState(false);
+  const [sellerId, setSellerId] = useState('');
+  const [sellers, setSellers] = useState<{ id: string; full_name: string }[]>([]);
+  const ownerId = admin ? sellerId : user?.id;
+  const listPath = admin ? '/admin/gigs' : '/app/gigs';
   const [hp, setHp] = useState({ service: '', audience: '', benefit: '', includes: '' });
 
   useEffect(() => {
-    if (!user) return;
-    supabase.from('portfolio_items').select('*').eq('freelancer_id', user.id).then(({ data }) => setPortfolio((data as PortfolioItem[]) ?? []));
-    if (isNew) return;
+    if (!admin) return;
+    supabase.from('profiles').select('id,full_name').eq('role', 'freelancer').eq('status', 'active').order('full_name').limit(1000)
+      .then(({ data, error }) => { if (error) toast.error(error); setSellers((data as { id: string; full_name: string }[]) ?? []); });
+  }, [admin]); // eslint-disable-line react-hooks/exhaustive-deps
+  useEffect(() => {
+    if (!ownerId) { setPortfolio([]); return; }
+    supabase.from('portfolio_items').select('*').eq('freelancer_id', ownerId).then(({ data }) => setPortfolio((data as PortfolioItem[]) ?? []));
+  }, [ownerId]);
+  useEffect(() => {
+    if (!user || isNew) return;
     (async () => {
       const { data, error } = await supabase.from('gigs').select('*, gig_packages(*)').eq('id', id).maybeSingle();
-      if (error || !data || data.freelancer_id !== user.id) { toast.error(error ?? 'Gig not found'); nav('/app/gigs'); return; }
+      if (error || !data || (!admin && data.freelancer_id !== user.id)) { toast.error(error ?? 'Gig not found'); nav(listPath); return; }
       const gig = data as Gig;
+      setSellerId(gig.freelancer_id);
       setG({ title: gig.title, category_id: gig.category_id ?? '', subcategory_id: gig.subcategory_id ?? '', description: gig.description, tags: gig.tags, cover_url: gig.cover_url,
         gallery: gig.gallery, requirements: gig.requirements ?? '', faqs: gig.faqs, extras: gig.extras, portfolio_ids: gig.portfolio_ids, status: gig.status });
       setPkgs((['basic', 'standard', 'premium'] as const).map((t) => {
@@ -101,13 +114,14 @@ export function GigEditor() {
     })();
   }, [id, user]); // eslint-disable-line react-hooks/exhaustive-deps
 
-  if (profile?.role !== 'freelancer') return <EmptyState title="Only freelancers can create gigs" text="Switch your account type in Settings to start selling." action={<ButtonLink to="/app/settings">Settings</ButtonLink>} />;
+  if (!admin && profile?.role !== 'freelancer') return <EmptyState title="Only freelancers can create gigs" text="Switch your account type in Settings to start selling." action={<ButtonLink to="/app/settings">Settings</ButtonLink>} />;
   if (loading) return <PageLoader />;
 
   const up = (k: keyof typeof g, v: unknown) => setG((x) => ({ ...x, [k]: v }));
   const upPkg = (i: number, k: keyof PkgDraft, v: unknown) => setPkgs((ps) => ps.map((p, j) => (j === i ? { ...p, [k]: v } : p)));
 
   const validate = (): string | null => {
+    if (admin && !sellerId) return 'Choose the freelancer who will deliver this gig';
     if (g.title.trim().length < 15) return 'Title must be at least 15 characters';
     if (!g.category_id) return 'Choose a category';
     if (g.description.trim().length < 120) return 'Description must be at least 120 characters';
@@ -138,7 +152,7 @@ export function GigEditor() {
       };
       let gigId = id;
       if (isNew) {
-        const { data, error } = await supabase.from('gigs').insert({ ...body, freelancer_id: user!.id }).select('id').single();
+        const { data, error } = await supabase.from('gigs').insert({ ...body, freelancer_id: ownerId! }).select('id').single();
         if (error) throw error;
         gigId = data.id;
       } else {
@@ -154,11 +168,14 @@ export function GigEditor() {
           await supabase.from('gig_packages').delete().eq('gig_id', gigId!).eq('tier', p.tier);
         }
       }
-      if (publish) {
+      if (publish && admin) {
+        await rpc('admin_moderate_gig', { p_gig: gigId, p_approve: true });
+        toast.success('Gig is live');
+      } else if (publish) {
         const st = await rpc<GigStatus>('publish_gig', { p_gig_id: gigId });
         toast.success(st === 'published' ? 'Your gig is live!' : 'Submitted for review — we’ll notify you when it’s live');
       } else toast.success('Saved');
-      nav(publish ? '/app/gigs' : `/app/gigs/${gigId}/edit`, { replace: true });
+      nav(publish ? listPath : `${listPath}/${gigId}/edit`, { replace: true });
     } catch (e) { toast.error(errorMessage(e)); } finally { setSaving(false); }
   };
 
@@ -180,7 +197,7 @@ export function GigEditor() {
   return (
     <div className="grid max-w-6xl gap-6 xl:grid-cols-[1fr_280px]">
     <div className="min-w-0">
-      <PageHeader title={isNew ? 'Create a gig' : 'Edit gig'} subtitle={!isNew && g.status === 'published' ? 'Editing title, description or images sends the gig back for a quick review.' : undefined}
+      <PageHeader title={isNew ? (admin ? 'Add a gig' : 'Create a gig') : 'Edit gig'} subtitle={admin ? 'The gig is published under the freelancer’s name, and they receive the orders.' : !isNew && g.status === 'published' ? 'Editing title, description or images sends the gig back for a quick review.' : undefined}
         action={!isNew && <Link to={`/gigs/${id}`} className="inline-flex items-center gap-1 text-sm font-medium text-brand"><Eye className="h-4 w-4" />Preview</Link>} />
       <div className="mb-6 grid grid-cols-4 gap-2">
         {steps.map((s, i) => (
@@ -193,6 +210,13 @@ export function GigEditor() {
       <Card className="p-6">
         {step === 0 && (
           <div className="space-y-5">
+            {admin && (
+              <Select label="Freelancer" value={sellerId} onChange={(e) => { setSellerId(e.target.value); up('portfolio_ids', []); }} disabled={!isNew} required>
+                <option value="">Select…</option>
+                {sellerId && !sellers.some((s) => s.id === sellerId) && <option value={sellerId}>Current freelancer</option>}
+                {sellers.map((s) => <option key={s.id} value={s.id}>{s.full_name || 'No name'} · {s.id.slice(0, 8)}</option>)}
+              </Select>
+            )}
             <div className="flex items-center justify-between gap-3 rounded-xl bg-brand-50 p-3 text-sm dark:bg-brand/10">
               <span className="text-brand-700 dark:text-brand-200">Not sure what to write? Get a strong title and description in seconds.</span>
               <Button size="sm" variant="outline" onClick={() => setHelper(true)}><Wand2 className="h-4 w-4" />Writing helper</Button>
@@ -268,7 +292,7 @@ export function GigEditor() {
             </div>
             <div>
               <p className="mb-2 text-sm font-medium">Portfolio samples</p>
-              {portfolio.length === 0 ? <p className="text-sm text-muted">No portfolio items yet. <Link to="/app/portfolio" className="text-brand">Add some</Link>.</p> : (
+              {portfolio.length === 0 ? <p className="text-sm text-muted">No portfolio items yet.{!admin && <> <Link to="/app/portfolio" className="text-brand">Add some</Link>.</>}</p> : (
                 <div className="flex flex-wrap gap-2">
                   {portfolio.map((p) => {
                     const on = g.portfolio_ids.includes(p.id);
@@ -320,7 +344,7 @@ export function GigEditor() {
           </div>
           <div className="flex gap-2">
             <Button variant="outline" loading={saving} onClick={() => save(false)}>Save draft</Button>
-            <Button loading={saving} onClick={() => save(true)}><Send className="h-4 w-4" />{g.status === 'published' ? 'Save & resubmit' : 'Publish'}</Button>
+            <Button loading={saving} onClick={() => save(true)}><Send className="h-4 w-4" />{admin ? 'Save & publish' : g.status === 'published' ? 'Save & resubmit' : 'Publish'}</Button>
           </div>
         </div>
       </Card>

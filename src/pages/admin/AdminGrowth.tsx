@@ -181,7 +181,7 @@ export function AdminCoupons() {
   if (error) return <ErrorBox message={error} onRetry={reload} />;
   return (
     <div>
-      <PageHeader title="Coupons" subtitle="Discounts come out of HN’s fee — freelancers always get their full earning." action={<Button onClick={() => setF(blank)}><Plus className="h-4 w-4" />New coupon</Button>} />
+      <PageHeader title="Coupons" subtitle="Discounts come out of HN Creative’s fee — freelancers always get their full earning." action={<Button onClick={() => setF(blank)}><Plus className="h-4 w-4" />New coupon</Button>} />
       <Tabs value={src} onChange={setSrc} tabs={[{ value: 'admin', label: 'Promo codes' }, { value: 'credits', label: 'Automatic credits (late delivery, referrals)' }]} />
       <div className="mt-4">
         <Table head={['Code', 'Discount', 'Rules', 'Used', 'Status', '']} empty={!data!.length}>

@@ -143,7 +143,7 @@ export default function OrderDetail({ admin = false }: { admin?: boolean }) {
                 <Clock className={cn('h-8 w-8', tl.late ? 'text-red-500' : 'text-brand')} />
                 <div><p className="font-semibold">{o.status === 'revision_requested' ? 'Revision in progress' : 'Work in progress'}</p>
                   <p className={cn('text-sm', tl.late ? 'text-red-500' : 'text-muted')}>Due {dateTime(o.due_at)} · {tl.label}</p>
-                  {tl.late && <p className="mt-0.5 text-xs text-muted">{isClient ? 'Late delivery: you’ll automatically receive a credit for your next order when this order is completed.' : 'This order is late — the client receives a credit from HN when it completes. Please deliver or message the client.'}</p>}</div>
+                  {tl.late && <p className="mt-0.5 text-xs text-muted">{isClient ? 'Late delivery: you’ll automatically receive a credit for your next order when this order is completed.' : 'This order is late — the client receives a credit from HN Creative when it completes. Please deliver or message the client.'}</p>}</div>
               </div>
               {isFreelancer && <Button onClick={() => setModal('deliver')}><Upload className="h-4 w-4" />Deliver work</Button>}
             </div>

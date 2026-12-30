@@ -36,7 +36,7 @@ export const POSTS: BlogPost[] = [
         'Write a short brief: your business name, who your customers are, three logos you like and why. Designers work faster — and cheaper — when they know what you want.',
         'Start with a basic package if money is tight. You can always upgrade to a full brand guide when you launch packaging or a website.',
       ] },
-      { h: 'Hiring on HN', p: ['On HN Creative Agency, logo packages start from PKR 3,000. Your payment is held safely until you approve the delivery, and if the work is not delivered as agreed, our money-back guarantee applies.'] },
+      { h: 'Hiring on HN Creative', p: ['On HN Creative, logo packages start from PKR 3,000. Your payment is held safely until you approve the delivery, and if the work is not delivered as agreed, our money-back guarantee applies.'] },
     ],
   },
   {
@@ -64,7 +64,7 @@ export const POSTS: BlogPost[] = [
         'How many rounds of changes are included?',
         'What happens if the deadline is missed?',
       ] },
-      { h: 'A safer way to hire', p: ['On HN, website packages start at PKR 15,000 for a landing page. Payments are protected until you approve the delivery, late deliveries earn an automatic credit, and our agency team can take over if a freelancer cannot finish.'] },
+      { h: 'A safer way to hire', p: ['On HN Creative, website packages start at PKR 15,000 for a landing page. Payments are protected until you approve the delivery, late deliveries earn an automatic credit, and our agency team can take over if a freelancer cannot finish.'] },
     ],
   },
   {
@@ -86,7 +86,7 @@ export const POSTS: BlogPost[] = [
         'A short monthly report: reach, engagement and what will change next month.',
       ] },
       { h: 'Ad budget is separate', p: ['Packages cover the work of creating and managing content. Money spent on boosting posts or running ads is paid directly to Meta or TikTok — make sure your quote is clear about this.'] },
-      { h: 'Try before you commit', p: ['Start with a design-only package (from PKR 2,000 for 5 posts on HN) to test a designer’s style, then move to monthly management once you are happy.'] },
+      { h: 'Try before you commit', p: ['Start with a design-only package (from PKR 2,000 for 5 posts on HN Creative) to test a designer’s style, then move to monthly management once you are happy.'] },
     ],
   },
   {
@@ -108,7 +108,7 @@ export const POSTS: BlogPost[] = [
         'Send all raw clips, logo and music preferences in one go.',
         'Mention if you need Urdu or English captions.',
       ] },
-      { h: 'Order one, then scale', p: ['Test an editor with a single reel before ordering a bundle. On HN, single-reel packages start at PKR 3,000 and your payment is protected until you approve the video.'] },
+      { h: 'Order one, then scale', p: ['Test an editor with a single reel before ordering a bundle. On HN Creative, single-reel packages start at PKR 3,000 and your payment is protected until you approve the video.'] },
     ],
   },
   {
@@ -128,8 +128,8 @@ export const POSTS: BlogPost[] = [
         'Use a platform that holds the payment until you approve the delivery.',
         'Keep all communication in one place so there is a record if something goes wrong.',
       ] },
-      { h: 'If something goes wrong', p: ['Raise the problem early and politely. If there is still no progress, use the platform’s dispute process. On HN, our team reviews the order history and either gets the work completed — sometimes by our own agency team — or refunds you.'] },
-      { h: 'Why we built HN', p: ['HN Creative Agency started as a design and marketing agency in Lahore. We built the marketplace so Pakistani businesses can hire freelancers with local payments, low fees, Urdu support and a simple promise: work done, or your money back.'] },
+      { h: 'If something goes wrong', p: ['Raise the problem early and politely. If there is still no progress, use the platform’s dispute process. On HN Creative, our team reviews the order history and either gets the work completed — sometimes by our own agency team — or refunds you.'] },
+      { h: 'Why we built HN Creative', p: ['HN Creative Agency started as a design and marketing agency in Lahore. We built the marketplace so Pakistani businesses can hire freelancers with local payments, low fees, Urdu support and a simple promise: work done, or your money back.'] },
     ],
   },
 ];

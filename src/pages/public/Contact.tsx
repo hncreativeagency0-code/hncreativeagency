@@ -60,7 +60,7 @@ export function ContactForm() {
 export default function Contact() {
   const c = useSiteContact();
   const s = usePublicSettings();
-  useSeo({ title: 'Contact Us – WhatsApp, Email & Office in Lahore', description: 'Talk to HN Creative Agency in Urdu or English on WhatsApp, by email or at our Lahore office.', path: '/contact' });
+  useSeo({ title: 'Contact Us – WhatsApp, Email & Office in Lahore', description: 'Talk to HN Creative in Urdu or English on WhatsApp, by email or at our Lahore office.', path: '/contact' });
   const channels = readyChannels(s);
   return (
     <div className="mx-auto max-w-6xl px-4 py-14 sm:px-6">

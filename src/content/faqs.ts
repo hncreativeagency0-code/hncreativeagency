@@ -1,0 +1,15 @@
+/** Help-center questions. Also used (first few) in the FAQ block on the home page. */
+export const FAQS: [string, string][] = [
+  ['How do payments work?', 'At checkout you pay the package price (plus a small service fee only on orders above PKR 5,000). Pay with JazzCash, Easypaisa, Raast or bank transfer — or instantly online where available. Transfers are confirmed by our team, usually within a few business hours, and then your order starts.'],
+  ['Is my money safe?', 'Yes. Your payment is safe until you approve the delivery. HN Creative holds it in our business account and releases the freelancer’s earning only after you approve the work (or after the auto-approve period if you don’t reply). If the work isn’t delivered as agreed, you get a refund under our money-back guarantee.'],
+  ['What is the money-back guarantee?', 'If a freelancer declines, doesn’t deliver, or delivers work that doesn’t match the agreed package, open a dispute. Our team will either get the work completed — sometimes by our own agency team — or refund you. Late deliveries also earn you an automatic credit.'],
+  ['How long does payment verification take?', 'Usually within a few business hours. If the reference cannot be matched, the payment is marked rejected with a reason and you can resubmit.'],
+  ['What if I am not happy with the delivery?', 'Request a revision within your package’s revision limit. If you still cannot agree with the freelancer, open a dispute from the order page and our team will review the case.'],
+  ['When do freelancers get paid?', 'When an order is completed, the earning (price minus commission) goes to the freelancer’s pending balance. After the clearance period it becomes available to withdraw. The wallet shows the release date and the expected payment date for each withdrawal.'],
+  ['What are the fees?', 'Freelancers pay 10% commission (less for Rising and Top Sellers, and 0% for Founding Freelancers during the offer). Clients pay no service fee on orders up to PKR 5,000 and 3% above. See the Pricing & Fees page for examples.'],
+  ['Can I post a job instead of searching?', 'Yes. Use “Post a request” to describe what you need. Freelancers send proposals with a price and timeline, and you hire the one you like.'],
+  ['Can I talk to a freelancer before ordering?', 'Yes. Use “Contact” on any gig or profile to chat, share files, send voice notes or start an audio/video call. You can also send a custom project request.'],
+  ['Can I pay a freelancer outside the platform?', 'No. Off-platform payments are not protected, cannot be refunded by us, and break our Terms. Please report any such request to our team.'],
+  ['How do I become a verified freelancer?', 'Go to Settings → Verification, upload a photo of your CNIC and add links to your work. Our team reviews it within 2 business days and adds the verified badge.'],
+  ['Do you support Urdu?', 'Yes. Our support team replies in Urdu or English on WhatsApp, and you can switch the main pages to Urdu with the language button at the top.'],
+];

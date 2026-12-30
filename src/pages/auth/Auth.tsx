@@ -1,10 +1,11 @@
 import { useEffect, useState, type ReactNode } from 'react';
 import { Link, Navigate, useNavigate, useSearchParams } from 'react-router-dom';
-import { Briefcase, User, MailCheck, Eye, EyeOff, KeyRound, Gift } from 'lucide-react';
+import { Briefcase, User, Eye, EyeOff, KeyRound, Gift } from 'lucide-react';
 import { supabase, errorMessage } from '@/lib/supabase';
 import { useAuth } from '@/context/AuthContext';
 import { useToast } from '@/context/ToastContext';
 import { Button, Card, Input, LegacyImg, Monogram } from '@/components/ui';
+import { CodeInput, EmailCode } from '@/components/EmailCode';
 import { cn } from '@/lib/utils';
 import { useSeo } from '@/lib/seo';
 import { usePublicSettings } from '@/lib/hooks';
@@ -51,8 +52,8 @@ export function Login() {
   const [password, setPassword] = useState('');
   const [busy, setBusy] = useState(false);
   const [unconfirmed, setUnconfirmed] = useState(false);
+  const [codeFor, setCodeFor] = useState('');
   const [mfa, setMfa] = useState<{ factorId: string } | null>(null);
-  const [code, setCode] = useState('');
   const next = params.get('next') || '/app';
   useEffect(() => {
     if (user && needsMfa && !mfa) supabase.auth.mfa.listFactors().then(({ data }) => { const f = data?.totp?.[0]; if (f) setMfa({ factorId: f.id }); });
@@ -79,30 +80,30 @@ export function Login() {
     setBusy(false);
     nav(next, { replace: true });
   };
-  const verifyCode = async (e: React.FormEvent) => {
-    e.preventDefault();
-    if (!mfa || !/^\d{6}$/.test(code)) return toast.error('Enter the 6-digit code from your authenticator app');
+  const verifyCode = async (code: string) => {
+    if (!mfa) return false;
     setBusy(true);
     const { error } = await supabase.auth.mfa.challengeAndVerify({ factorId: mfa.factorId, code });
     setBusy(false);
-    if (error) return toast.error('That code didn’t work. Try the newest code in your app.');
+    if (error) { toast.error('That code didn’t work. Try the newest code in your app.'); return false; }
     await refreshMfa();
     setMfa(null); nav(next, { replace: true });
+    return true;
   };
   if (mfa) return (
-    <Shell title="Enter your security code" subtitle="Open your authenticator app and enter the 6-digit code for HN Creative Agency.">
-      <form onSubmit={verifyCode} className="space-y-4">
+    <Shell title="Enter your security code" subtitle="Open your authenticator app and enter the 6-digit code for HN Creative.">
+      <div className="space-y-4">
         <div className="flex justify-center"><KeyRound className="h-10 w-10 text-brand" /></div>
-        <Input id="login-code" label="6-digit code" inputMode="numeric" autoComplete="one-time-code" maxLength={6} value={code} onChange={(e) => setCode(e.target.value.replace(/\D/g, ''))} autoFocus className="text-center text-lg tracking-[0.4em]" />
-        <Button type="submit" size="lg" className="w-full" loading={busy}>Verify and sign in</Button>
-        <button type="button" onClick={async () => { await supabase.auth.signOut(); setMfa(null); setCode(''); }} className="w-full text-center text-sm text-muted">Use a different account</button>
-      </form>
+        <CodeInput id="login-code" onComplete={verifyCode} busy={busy} />
+        <button type="button" onClick={async () => { await supabase.auth.signOut(); setMfa(null); }} className="w-full text-center text-sm text-muted">Use a different account</button>
+      </div>
     </Shell>
   );
   const resend = async () => {
     const { error } = await supabase.auth.resend({ type: 'signup', email: email.trim(), options: { emailRedirectTo: `${origin()}/app` } });
-    if (error) toast.error(error); else toast.success('Verification email sent again');
+    if (error) toast.error(error); else setCodeFor(email.trim());
   };
+  if (codeFor) return <Shell title="Verify your email"><EmailCode email={codeFor} next={next} /></Shell>;
   return (
     <Shell title="Welcome back" subtitle="Sign in to your HN Creative account">
       <form onSubmit={submit} className="space-y-4">
@@ -111,7 +112,7 @@ export function Login() {
         <div className="text-right"><Link to="/forgot-password" className="text-sm font-medium text-brand">Forgot password?</Link></div>
         {unconfirmed && (
           <div className="rounded-xl bg-amber-50 p-3 text-sm text-amber-800 dark:bg-amber-500/10 dark:text-amber-300">
-            Please verify your email first. <button type="button" onClick={resend} className="font-medium underline">Resend link</button>
+            Please verify your email first. <button type="button" onClick={resend} className="font-medium underline">Send a code</button>
           </div>
         )}
         <Button type="submit" size="lg" className="w-full" loading={busy}>Sign in</Button>
@@ -157,17 +158,14 @@ export function Register() {
   };
 
   if (sent) return (
-    <Shell title="Check your inbox">
-      <div className="text-center">
-        <MailCheck className="mx-auto h-12 w-12 text-brand" />
-        <p className="mt-4 text-sm text-muted">We sent a verification link to <b className="text-navy dark:text-white">{f.email}</b>. Click it to activate your account, then complete your profile.</p>
-        <Link to="/login" className="mt-6 inline-block text-sm font-medium text-brand">Back to sign in</Link>
-      </div>
+    <Shell title="Verify your email">
+      <EmailCode email={f.email.trim()} next="/app/onboarding" />
+      <Link to="/login" className="mt-6 block text-center text-sm font-medium text-brand">Back to sign in</Link>
     </Shell>
   );
 
   return (
-    <Shell title="Create your account" subtitle="Join HN Creative Agency — Design. Market. Grow.">
+    <Shell title="Create your account" subtitle="Join HN Creative — Design. Market. Grow.">
       {ref && <p className="mb-4 flex items-center gap-2 rounded-xl bg-emerald-50 px-3 py-2 text-sm text-emerald-800 dark:bg-emerald-500/10 dark:text-emerald-200"><Gift className="h-4 w-4 shrink-0" />You were invited by a friend — you’ll both get a credit after your first order.</p>}
       {role === 'freelancer' && fp?.enabled && <p className="mb-4 rounded-xl bg-brand-50 px-3 py-2 text-sm text-brand-700 dark:bg-brand/10 dark:text-brand-200">Founding Freelancer offer: join now and pay {Math.round(fp.commission_rate * 100)}% commission for your first {fp.months} months (limited places).</p>}
       <div className="mb-5 grid grid-cols-2 gap-3">

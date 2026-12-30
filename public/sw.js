@@ -1,4 +1,4 @@
-/* HN Creative Agency service worker — makes the site installable and fast on repeat visits.
+/* HN Creative service worker — makes the site installable and fast on repeat visits.
    Strategy: network-first for pages (always fresh), cache-first for hashed build assets,
    never caches API/Supabase traffic. Bump VERSION to force an update. */
 const VERSION = 'hn-v1';

@@ -7,7 +7,7 @@ import { usePublicSettings, type PlatformSettings } from './hooks';
  */
 const env = import.meta.env;
 export const SITE = {
-  name: 'HN Creative Agency',
+  name: 'HN Creative',
   tagline: 'Design. Market. Grow.',
   url: ((env.VITE_SITE_URL as string | undefined) || 'https://hncreativeagency.pages.dev').replace(/\/$/, ''),
   email: (env.VITE_SUPPORT_EMAIL as string | undefined) || 'hncreativeagencyhr@gmail.com',

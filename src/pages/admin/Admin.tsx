@@ -1,19 +1,21 @@
 import { askConfirm, askPrompt } from '@/context/DialogContext';
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
-import { Users, Briefcase, CreditCard, ArrowDownToLine, Gavel, ShoppingBag, TrendingUp, Banknote, AlertCircle, Eye, Check, X, Plus, Trash2, Mail } from 'lucide-react';
+import { Users, Briefcase, CreditCard, ArrowDownToLine, Gavel, ShoppingBag, TrendingUp, Banknote, AlertCircle, Eye, Check, X, Plus, Trash2, Mail, Pencil, ShieldCheck, Zap } from 'lucide-react';
 import { supabase, rpc } from '@/lib/supabase';
-import { useAsync, useSettings, clearCategoryCache, q, type PlatformSettings, type PaymentChannel } from '@/lib/hooks';
+import { useAsync, useIsOwner, useSettings, clearCategoryCache, q, type PlatformSettings, type PaymentChannel } from '@/lib/hooks';
 import { CHANNEL_META } from '../app/Checkout';
 import { openPrivateFile } from '@/lib/storage';
 import { useToast } from '@/context/ToastContext';
+import { useAuth } from '@/context/AuthContext';
 import type { Category, Gig, Order, PaymentStatus, Role, WithdrawalStatus } from '@/lib/types';
-import { Avatar, Badge, Button, Card, EmptyState, ErrorBox, Input, Modal, PageHeader, PageLoader, Pagination, Select, StatCard, Tabs, Textarea } from '@/components/ui';
+import { Avatar, Badge, Button, Card, ButtonLink, EmptyState, ErrorBox, Input, Modal, PageHeader, PageLoader, Pagination, Select, StatCard, Tabs, Textarea } from '@/components/ui';
 import { OrderStatusBadge, PaymentStatusBadge } from '@/components/cards';
 import { dateTime, money, slugify, timeAgo, WITHDRAWAL_STATUS, ORDER_STATUS } from '@/lib/utils';
 import { OrderRow, ORDER_LIST_SELECT } from '../app/Dashboard';
 import { mask } from '../app/Wallet';
 import { gigChecklist, qualityScore } from '@/lib/gigQuality';
+import { ReceiptsPanel, RecordPayment } from './AdminReceipts';
 
 export const Table = ({ head, children, empty }: { head: string[]; children: React.ReactNode; empty?: boolean }) => (
   <Card className="overflow-x-auto">
@@ -58,7 +60,7 @@ export function AdminOverview() {
   const byStatus = s!.orders_by_status as unknown as Record<string, number>;
   return (
     <div>
-      <PageHeader title="Admin overview" subtitle="Live figures from the database." />
+      <PageHeader title="Admin overview" subtitle="Live figures from the database." action={<div className="flex flex-wrap gap-2"><ButtonLink to="/admin/payments" variant="outline"><Banknote className="h-4 w-4" />Payments</ButtonLink><ButtonLink to="/admin/gigs/new"><Plus className="h-4 w-4" />Add gig</ButtonLink></div>} />
       <div className="grid grid-cols-2 gap-4 lg:grid-cols-4">
         <StatCard label="Clients" value={s!.clients} icon={Users} hint={`${s!.signups_30d} sign-ups in 30 days`} />
         <StatCard label="Freelancers" value={s!.freelancers} icon={Users} hint={`${s!.suspended} suspended accounts`} />
@@ -99,9 +101,11 @@ export function AdminUsers() {
   const [applied, setApplied] = useState({ search: '', role: '' });
   const { data, loading, error, reload } = useAsync(() => rpc<AdminUser[]>('admin_list_users', { p_search: applied.search || null, p_role: applied.role || null, p_limit: 51, p_offset: page * 50 }), [applied, page]);
   const { act, busy } = useAct(reload);
+  const owner = useIsOwner();
+  const { user: me } = useAuth();
   return (
     <div>
-      <PageHeader title="Users" />
+      <PageHeader title="Users" subtitle={owner ? 'You are the owner: only you can add or remove admins.' : 'Only the owner can add or remove admins.'} />
       <form onSubmit={(e) => { e.preventDefault(); setPage(0); setApplied({ search, role }); }} className="mb-4 flex flex-wrap gap-2">
         <input value={search} onChange={(e) => setSearch(e.target.value)} placeholder="Search name or email" className="h-10 flex-1 rounded-xl border border-slate-300 bg-white px-3 text-sm dark:border-navy-700 dark:bg-navy-900" />
         <select value={role} onChange={(e) => setRole(e.target.value)} className="h-10 rounded-xl border border-slate-300 bg-white px-3 text-sm dark:border-navy-700 dark:bg-navy-900"><option value="">All roles</option><option value="client">Clients</option><option value="freelancer">Freelancers</option><option value="admin">Admins</option></select>
@@ -114,15 +118,15 @@ export function AdminUsers() {
             <tr key={u.id}>
               <td><div className="flex items-center gap-2"><Avatar name={u.full_name} size={30} /><div><p className="font-medium">{u.full_name || '—'} {u.is_verified && <Badge tone="brand">verified</Badge>}</p><p className="text-xs text-muted">{u.email}{!u.email_confirmed && ' · unconfirmed'}</p></div></div></td>
               <td>
-                <select value={u.role} onChange={(e) => { const v = e.target.value; askConfirm(`Change ${u.full_name || 'this user'}'s role to ${v}?`).then((ok) => { if (ok) act(u.id, () => rpc('admin_set_role', { p_user: u.id, p_role: v }), 'Role updated'); }); }}
-                  className="h-8 rounded-lg border border-slate-300 bg-white px-2 text-xs dark:border-navy-700 dark:bg-navy-900"><option value="client">client</option><option value="freelancer">freelancer</option><option value="admin">admin</option></select>
+                <select value={u.role} disabled={u.id === me?.id || (u.role === 'admin' && !owner)} aria-label="Role" onChange={(e) => { const v = e.target.value; askConfirm(`Change ${u.full_name || 'this user'}'s role to ${v}?`).then((ok) => { if (ok) act(u.id, () => rpc('admin_set_role', { p_user: u.id, p_role: v }), 'Role updated'); }); }}
+                  className="h-8 rounded-lg border border-slate-300 bg-white px-2 text-xs dark:border-navy-700 dark:bg-navy-900"><option value="client">client</option><option value="freelancer">freelancer</option>{(owner || u.role === 'admin') && <option value="admin">admin</option>}</select>
               </td>
               <td><Badge tone={u.status === 'active' ? 'green' : 'red'}>{u.status}</Badge></td>
               <td className="text-muted">{dateTime(u.created_at)}<br /><span className="text-xs">{u.last_seen_at ? `seen ${timeAgo(u.last_seen_at)}` : ''}</span></td>
               <td>{u.completed_orders}</td>
               <td className="space-x-1 whitespace-nowrap">
                 {u.role === 'freelancer' && <Button size="sm" variant="outline" loading={busy === u.id + 'v'} onClick={() => act(u.id + 'v', () => rpc('admin_set_verified', { p_user: u.id, p_verified: !u.is_verified }), u.is_verified ? 'Verification removed' : 'Freelancer verified')}>{u.is_verified ? 'Unverify' : 'Verify'}</Button>}
-                {u.status === 'active'
+                {u.id === me?.id || (u.role === 'admin' && !owner) ? null : u.status === 'active'
                   ? <Button size="sm" variant="danger" loading={busy === u.id + 's'} onClick={() => askPrompt('Reason for suspension?', { confirmLabel: 'Suspend' }).then((r) => { if (r) act(u.id + 's', () => rpc('admin_set_user_status', { p_user: u.id, p_status: 'suspended', p_reason: r }), 'User suspended'); })}>Suspend</Button>
                   : <Button size="sm" loading={busy === u.id + 's'} onClick={() => act(u.id + 's', () => rpc('admin_set_user_status', { p_user: u.id, p_status: 'active', p_reason: 'Reactivated' }), 'User reactivated')}>Reactivate</Button>}
                 {u.role === 'freelancer' && <Link to={`/freelancers/${u.id}`} className="inline-flex h-8 items-center px-2 text-xs text-brand">Profile</Link>}
@@ -147,7 +151,7 @@ export function AdminGigs() {
   const { act, busy } = useAct(reload);
   return (
     <div>
-      <PageHeader title="Gig moderation" subtitle="Approve new and edited gigs before they go live." />
+      <PageHeader title="Gig moderation" subtitle="Add gigs, and review the ones that need a person." action={<ButtonLink to="/admin/gigs/new"><Plus className="h-4 w-4" />Add gig</ButtonLink>} />
       <Tabs value={tab} onChange={setTab} tabs={[{ value: 'pending_review', label: 'Awaiting review' }, { value: 'published', label: 'Live' }, { value: 'rejected', label: 'Rejected' }, { value: 'all', label: 'All' }]} />
       <div className="mt-4 space-y-3">
         {loading ? <PageLoader /> : !data?.length ? <EmptyState icon={ShoppingBag} title="No gigs here" /> : data.map((g) => {
@@ -168,8 +172,14 @@ export function AdminGigs() {
             </div>
             <div className="flex flex-wrap gap-2">
               <Link to={`/gigs/${g.id}`} className="inline-flex h-8 items-center gap-1 rounded-xl px-3 text-sm hover:bg-slate-100 dark:hover:bg-navy-700"><Eye className="h-4 w-4" />View</Link>
+              <Link to={`/admin/gigs/${g.id}/edit`} className="inline-flex h-8 items-center gap-1 rounded-xl px-3 text-sm hover:bg-slate-100 dark:hover:bg-navy-700"><Pencil className="h-4 w-4" />Edit</Link>
               {g.status !== 'published' && <Button size="sm" loading={busy === g.id + 'a'} onClick={() => act(g.id + 'a', () => rpc('admin_moderate_gig', { p_gig: g.id, p_approve: true }), 'Gig approved')}><Check className="h-4 w-4" />Approve</Button>}
               {g.status !== 'rejected' && <Button size="sm" variant="danger" loading={busy === g.id + 'r'} onClick={() => askPrompt('What needs to change? (sent to the freelancer)').then((r) => { if (r) act(g.id + 'r', () => rpc('admin_moderate_gig', { p_gig: g.id, p_approve: false, p_reason: r }), 'Gig sent back'); })}><X className="h-4 w-4" />{g.status === 'published' ? 'Take down' : 'Reject'}</Button>}
+              <Button size="sm" variant="ghost" aria-label="Delete gig" loading={busy === g.id + 'd'} onClick={() => askConfirm(`Delete “${g.title}” permanently?`, { danger: true, confirmLabel: 'Delete' }).then((ok) => { if (ok) act(g.id + 'd', async () => {
+                const { data: gone, error } = await supabase.from('gigs').delete().eq('id', g.id).select('id');
+                if (error) throw error;
+                if (!gone?.length) throw new Error('This gig has open orders, so it can’t be deleted. Take it down instead.');
+              }, 'Gig deleted'); })}><Trash2 className="h-4 w-4 text-red-500" /></Button>
             </div>
           </Card>
           );
@@ -263,18 +273,19 @@ interface AdminPayment { id: string; reference: string; amount: number; method: 
 interface AdminRefund { id: string; amount: number; reason: string; status: string; reference: string | null; created_at: string; order: { id: string; order_number: string } | null }
 export function AdminPayments() {
   const toast = useToast();
-  const [tab, setTab] = useState<'awaiting_verification' | 'paid' | 'rejected' | 'refunds'>('awaiting_verification');
+  const [tab, setTab] = useState<'awaiting_verification' | 'paid' | 'rejected' | 'refunds' | 'receipts'>('awaiting_verification');
   const { data, loading, reload } = useAsync(async () => {
+    if (tab === 'receipts') return { refunds: [], payments: [] };
     if (tab === 'refunds') return { refunds: await q(supabase.from('refunds').select('*, order:orders(id,order_number)').order('created_at', { ascending: false }).limit(100)) as AdminRefund[], payments: [] };
     return { payments: await q(supabase.from('payments').select('*, order:orders(id,order_number,title,total_amount), client:profiles!payments_client_id_fkey(full_name)').eq('status', tab).order('created_at', { ascending: tab === 'awaiting_verification' }).limit(100)) as AdminPayment[], refunds: [] };
   }, [tab]);
   const { act, busy } = useAct(reload);
   return (
     <div>
-      <PageHeader title="Payments & refunds" subtitle="Approve only after the transaction ID shows on your bank, JazzCash, Easypaisa or Raast statement." />
-      <Tabs value={tab} onChange={setTab} tabs={[{ value: 'awaiting_verification', label: 'To verify' }, { value: 'paid', label: 'Verified' }, { value: 'rejected', label: 'Rejected' }, { value: 'refunds', label: 'Refunds' }]} />
+      <PageHeader title="Payments & refunds" subtitle="Approve only after the transaction ID shows on your bank, JazzCash, Easypaisa or Raast statement." action={<RecordPayment onDone={reload} />} />
+      <Tabs value={tab} onChange={setTab} tabs={[{ value: 'awaiting_verification', label: 'To verify' }, { value: 'receipts', label: 'Receipts (auto-verify)' }, { value: 'paid', label: 'Verified' }, { value: 'rejected', label: 'Rejected' }, { value: 'refunds', label: 'Refunds' }]} />
       <div className="mt-4">
-        {loading ? <PageLoader /> : tab === 'refunds' ? (
+        {tab === 'receipts' ? <ReceiptsPanel /> : loading ? <PageLoader /> : tab === 'refunds' ? (
           <Table head={['Order', 'Reason', 'Amount', 'Status', 'Action']} empty={!data?.refunds.length}>
             {data?.refunds.map((r) => (
               <tr key={r.id}>
@@ -501,7 +512,9 @@ export function AdminSettings() {
   const { data, loading, reload } = useSettings();
   const [s, setS] = useState<PlatformSettings | null>(null);
   const [busy, setBusy] = useState(false);
-  if (loading) return <PageLoader />;
+  const owner = useIsOwner();
+  if (loading || owner === null) return <PageLoader />;
+  if (!owner) return <EmptyState icon={ShieldCheck} title="Owner only" text="Fees, receiving accounts and automation can only be changed from the owner account." />;
   const v = s ?? data!;
   const up = <K extends keyof PlatformSettings>(k: K, val: PlatformSettings[K]) => setS({ ...v, [k]: val });
   const save = async () => {
@@ -517,6 +530,12 @@ export function AdminSettings() {
   return (
     <div className="max-w-3xl space-y-6">
       <PageHeader title="Platform settings" subtitle="Changes are logged in the audit log." action={<Button loading={busy} onClick={save} disabled={!s}>Save changes</Button>} />
+      <Card className="space-y-4 p-6">
+        <h2 className="flex items-center gap-2 font-heading font-semibold"><Zap className="h-4 w-4 text-brand" />Automation</h2>
+        <label className="flex items-start gap-2 text-sm"><input type="checkbox" className="mt-0.5 h-4 w-4 accent-brand" checked={v.gig_moderation} onChange={(e) => up('gig_moderation', e.target.checked)} /><span>Check gigs before they go live<span className="block text-xs text-muted">When this is off, every gig goes live with no checks for contact details or a clear title.</span></span></label>
+        <label className={`flex items-start gap-2 text-sm ${v.gig_moderation ? '' : 'opacity-50'}`}><input type="checkbox" className="mt-0.5 h-4 w-4 accent-brand" disabled={!v.gig_moderation} checked={v.auto_approve_gigs} onChange={(e) => up('auto_approve_gigs', e.target.checked)} /><span>Approve good gigs automatically<span className="block text-xs text-muted">Needs a cover image, category, “I will…” title and no phone, email or links. The rest wait for you. Pictures are not checked, so look at new gigs regularly.</span></span></label>
+        <label className="flex items-start gap-2 text-sm"><input type="checkbox" className="mt-0.5 h-4 w-4 accent-brand" checked={v.auto_verify_payments} onChange={(e) => up('auto_verify_payments', e.target.checked)} /><span>Verify payments automatically<span className="block text-xs text-muted">Approves a payment when its transaction ID, method and amount match a receipt you added in Payments → Receipts. A client’s screenshot alone never approves a payment.</span></span></label>
+      </Card>
       <Card className="space-y-4 p-6">
         <h2 className="flex items-center gap-2 font-heading font-semibold"><CreditCard className="h-4 w-4 text-brand" />Fees</h2>
         <div className="grid gap-4 sm:grid-cols-2">
@@ -556,7 +575,6 @@ export function AdminSettings() {
           <Input label="Auto-complete after (days)" type="number" min={1} max={30} value={v.auto_complete_days} onChange={(e) => up('auto_complete_days', Number(e.target.value))} />
           <Input label="Payout time (business days)" type="number" min={1} max={30} value={v.payout_sla_days} onChange={(e) => up('payout_sla_days', Number(e.target.value))} hint="Shown to freelancers as the expected payment date" />
         </div>
-        <label className="flex items-center gap-2 text-sm"><input type="checkbox" className="h-4 w-4 accent-brand" checked={v.gig_moderation} onChange={(e) => up('gig_moderation', e.target.checked)} />Require admin approval before gigs go live</label>
       </Card>
       <Card className="space-y-5 p-6">
         <div>
