@@ -51,7 +51,7 @@ export function JobsBoard() {
     if (cat) { const c = parents.find((x) => x.slug === cat); if (c) query = query.eq('category_id', c.id); }
     return q(query) as Promise<JobPost[]>;
   }, [params.toString(), parents.length]);
-  useSeo({ title: 'Freelance Requests from Pakistani Clients', description: 'Browse open requests from clients in Pakistan for logos, websites, videos, social media and ads. Send a proposal in minutes.', path: '/jobs' });
+  useSeo({ title: 'Freelance Jobs in Pakistan – Requests from Local Clients', description: 'Find freelance work from clients in Pakistan: logos, websites, videos, social media and ads. Send a proposal and get paid in PKR.', path: '/jobs' });
   return (
     <div className="mx-auto max-w-6xl px-4 py-12 sm:px-6">
       <div className="flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
