@@ -1,0 +1,62 @@
+name: Remove agency wording
+on:
+  push:
+    branches: [temp-rename]
+permissions:
+  contents: write
+jobs:
+  rename:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - run: |
+          cat > /tmp/rename.py <<'PY'
+          import re, subprocess
+          R = [
+           ("Full-service digital agency · Lahore", "Full-service digital team · Lahore"),
+           ("Creative Agency in Lahore", "Creative Team in Lahore"),
+           ("A Lahore Creative Agency Building", "A Lahore Creative Team Building"),
+           ("Lahore-based creative agency", "Lahore-based creative team"),
+           ("A creative agency that opened", "A creative team that opened"),
+           ("full-service digital agency", "full-service digital team"),
+           ("most trusted creative agency", "most trusted creative team"),
+           ("marketplace and creative agency", "marketplace and creative team"),
+           ("design and marketing agency in", "design and marketing team in"),
+           ("I started this agency", "I started HN Creative"),
+           ("members join the agency", "members join the team"),
+           ("in-house agency team", "in-house team"),
+           ("agency team", "HN Creative team"),
+           ("Our agency can", "The HN Creative team can"),
+           ("let our agency", "let the HN Creative team"),
+           ("our HN Creative team", "the HN Creative team"), ("Our HN Creative team", "The HN Creative team"),
+           ("our own HN Creative team", "our own team"),
+           ("the Agency page", "the HN Creative team page"),
+           ("an agency project", "a managed project"),
+           ("an agency package", "an HN Creative package"),
+           ("agency packages are", "HN Creative packages are"),
+           ("agency package enquiries", "HN Creative package enquiries"),
+           ("'Agency package'", "'HN Creative package'"),
+           (">agency packages<", ">HN Creative packages<"),
+           ("Agency packages", "HN Creative packages"),
+           ("Hire the Agency", "Hire HN Creative"), ("Hire the agency", "Hire HN Creative"),
+           ("Meet the agency", "Meet the team"),
+           ("'Our Agency'", "'Our Team'"), ("'Our agency'", "'Our team'"),
+           ("'ہماری ایجنسی'", "'ہماری ٹیم'"), ("'ایجنسی ہائر کریں'", "'HN Creative کو ہائر کریں'"),
+           ("'ایجنسی پیکیجز'", "'HN Creative پیکیجز'"), ("کریئیٹو ایجنسی", "کریئیٹو ٹیم"),
+           ("'/agency", "'/studio"), ('"/agency', '"/studio'),
+           ('<Route path="agency" element={<Agency />} />', '<Route path="studio" element={<Agency />} />\n                    <Route path="agency" element={<Navigate to={{ pathname: \'/studio\', search: window.location.search, hash: window.location.hash }} replace />} />'),
+          ]
+          for f in subprocess.check_output(["git", "ls-files", "src", "functions", "scripts/generate-sitemap.mjs"], text=True).split("\n"):
+              if not re.search(r"\.(tsx?|m?js)$", f): continue
+              s = t = open(f, encoding="utf8").read()
+              for a, b in R: t = t.replace(a, b)
+              if t != s: open(f, "w", encoding="utf8").write(t)
+          PY
+          python3 /tmp/rename.py
+          git config user.name "HN Creative"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout -q -b remove-agency-word
+          git commit -qam "Remove the word agency from the site, move /agency to /studio"
+          git push -q origin remove-agency-word
