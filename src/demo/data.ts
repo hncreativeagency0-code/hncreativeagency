@@ -224,9 +224,9 @@ export function seed(): Record<string, Row[]> {
     ['founding_program', { enabled: true, commission_rate: 0, months: 3, slots: 50 }], ['late_compensation_rate', 0.1], ['referral_reward', { enabled: true, amount: 500, min_order: 2000 }],
     ['payout_sla_days', 3], ['company_info', { legal_name: '', registration: '', ntn: '', address: '' }], ['booking_url', ''], ['support_hours', 'Mon–Sat, 10am–7pm (PKT)'],
     ['online_gateway', { provider: 'safepay', label: 'Card, JazzCash or Easypaisa', methods: ['card', 'jazzcash', 'easypaisa'] }],
-    ['payment_channels', { bank: { enabled: true }, jazzcash: { enabled: true, account_title: 'HN Creative Agency (sample)', number: '03000000000' },
-      easypaisa: { enabled: true, account_title: 'HN Creative Agency (sample)', number: '03450000000' }, raast: { enabled: true, account_title: 'HN Creative Agency (sample)', raast_id: '03000000000' } }],
-    ['bank_instructions', { account_title: 'HN Creative Agency (sample)', bank_name: 'Sample Bank — preview only', iban: 'PK00SAMP0000000000000000', account_number: '', notes: 'Preview only — this is not a real account. Use your order number as the payment reference.' }],
+    ['payment_channels', { bank: { enabled: true }, jazzcash: { enabled: true, account_title: 'HN Creative (sample)', number: '03000000000' },
+      easypaisa: { enabled: true, account_title: 'HN Creative (sample)', number: '03450000000' }, raast: { enabled: true, account_title: 'HN Creative (sample)', raast_id: '03000000000' } }],
+    ['bank_instructions', { account_title: 'HN Creative (sample)', bank_name: 'Sample Bank — preview only', iban: 'PK00SAMP0000000000000000', account_number: '', notes: 'Preview only — this is not a real account. Use your order number as the payment reference.' }],
     ['site_contact', { email: 'hncreativeagencyhr@gmail.com', phone: '+92 317 6250671', whatsapp: '923176250671', address: 'Thoker Niaz Baig, Lahore, Pakistan 53700' }],
   ].map(([key, value]) => ({ key, value, updated_at: at(D), updated_by: null }));
 

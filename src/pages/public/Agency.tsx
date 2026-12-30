@@ -77,7 +77,7 @@ export default function Agency() {
     return (data ?? []) as Review[];
   }, []);
   useEffect(() => { const p = params.get('plan'); if (p && AGENCY_PLANS.some((x) => x.id === p)) setPlan(p); }, [params]);
-  useSeo({ title: 'Creative Agency in Lahore – Branding, Websites & Marketing in PKR', description: 'HN Creative Agency’s in-house team handles branding, websites, social media and ads for Pakistani businesses. Packages from PKR 3,000 with a dedicated project manager.', path: '/agency' });
+  useSeo({ title: 'Creative Agency in Lahore – Branding, Websites & Marketing in PKR', description: 'HN Creative’s in-house team handles branding, websites, social media and ads for Pakistani businesses. Packages from PKR 3,000 with a dedicated project manager.', path: '/agency' });
   const selected = AGENCY_PLANS.find((x) => x.id === plan);
   return (
     <div>
@@ -89,7 +89,7 @@ export default function Agency() {
             <span className="rounded-full bg-white/10 px-3 py-1 text-xs font-medium text-brand-200">Full-service digital agency · Lahore</span>
             <h1 className="mt-5 font-heading text-5xl font-bold leading-tight sm:text-6xl">Design <span className="text-brand-300">Market</span> Grow</h1>
             <p className="mt-5 max-w-xl text-lg leading-relaxed text-slate-300">
-              HN Creative Agency helps businesses grow through creative design, powerful branding, strategic marketing, social media management, and high-performance websites.
+              HN Creative helps businesses grow through creative design, powerful branding, strategic marketing, social media management, and high-performance websites.
             </p>
             <div className="mt-8 flex flex-wrap gap-3">
               <a href="#pricing" className="inline-flex h-12 items-center rounded-xl bg-brand px-6 font-medium hover:bg-brand-600">See packages</a>
@@ -102,7 +102,7 @@ export default function Agency() {
             </div>
           </div>
           <div className="relative">
-            <LegacyImg src="/logo.png" alt="HN Creative Agency" className="mx-auto w-full max-w-md drop-shadow-2xl" />
+            <LegacyImg src="/logo.png" alt="HN Creative" className="mx-auto w-full max-w-md drop-shadow-2xl" />
             <div className="mt-6 flex flex-wrap justify-center gap-3 text-sm">
               <span className="flex items-center gap-1.5 rounded-full bg-white/10 px-3 py-1.5"><MapPinned className="h-4 w-4 text-brand-300" />Lahore-based team</span>
               <span className="flex items-center gap-1.5 rounded-full bg-white/10 px-3 py-1.5"><ShieldCheck className="h-4 w-4 text-brand-300" />Serving Pakistan</span>
@@ -121,7 +121,7 @@ export default function Agency() {
         <div>
           <span className="text-sm font-semibold uppercase tracking-wider text-brand">About Us</span>
           <h2 className="mt-2 font-heading text-3xl font-semibold text-navy dark:text-white sm:text-4xl">We Build Brands That Leave a Mark</h2>
-          <p className="mt-4 leading-relaxed text-muted">HN Creative Agency is a full-service digital agency helping brands establish a strong online presence through strategic design, development, branding, and marketing solutions.</p>
+          <p className="mt-4 leading-relaxed text-muted">HN Creative is a full-service digital agency helping brands establish a strong online presence through strategic design, development, branding, and marketing solutions.</p>
           <p className="mt-3 leading-relaxed text-muted">We combine creativity with strategy to deliver impactful digital experiences that drive business growth. Our team of experts brings together design thinking, technical mastery, and marketing intelligence.</p>
         </div>
         <div className="grid gap-4 sm:grid-cols-2">
@@ -239,7 +239,7 @@ export default function Agency() {
       <section className="mx-auto max-w-7xl px-4 py-20 sm:px-6">
         <div className="grid items-start gap-10 lg:grid-cols-[340px_1fr]">
           <div className="text-center lg:sticky lg:top-24">
-            <LegacyImg src="/assets/images/image.png" alt="Haseeb Noor, CEO & Founder of HN Creative Agency" className="mx-auto aspect-square w-full max-w-xs rounded-3xl object-cover object-top shadow-card" />
+            <LegacyImg src="/assets/images/image.png" alt="Haseeb Noor, CEO & Founder of HN Creative" className="mx-auto aspect-square w-full max-w-xs rounded-3xl object-cover object-top shadow-card" />
             <h3 className="mt-4 font-heading text-xl font-semibold">Haseeb Noor</h3>
             <p className="text-sm text-muted">CEO & Founder</p>
             <div className="mt-3 flex justify-center gap-2">
@@ -252,13 +252,13 @@ export default function Agency() {
             <span className="text-sm font-semibold uppercase tracking-wider text-brand">Message From Our CEO</span>
             <h2 className="mt-2 font-heading text-3xl font-semibold text-navy dark:text-white">Building Digital Growth Through Creativity & Strategy</h2>
             <div className="mt-5 space-y-4 leading-relaxed text-muted">
-              <p>Welcome to HN Creative Agency.</p>
+              <p>Welcome to HN Creative.</p>
               <p>I started this agency on a simple belief — that great design and smart marketing shouldn't be separate conversations. They should work together, from the first line of a brand's story to the strategy that helps it grow.</p>
               <p>That's why we bring creative design, branding, website development, social media management, and digital marketing together under one roof, so every part of a brand's digital presence feels intentional and connected.</p>
               <p>Every project starts with listening. We take the time to understand what makes a business different, then turn that into design and strategy that actually moves the needle — not just impressions, but real engagement and growth.</p>
               <p>We're just as proud of the process as we are of the results. Clear communication, honest timelines, and work we'd put our own name on — that's the standard we hold ourselves to on every project, big or small.</p>
               <p>Thank you for taking the time to learn a little more about who we are and how we work.</p>
-              <p className="font-heading font-semibold text-navy dark:text-white">Haseeb Noor<br /><span className="text-sm font-normal text-muted">CEO & Founder, HN Creative Agency</span></p>
+              <p className="font-heading font-semibold text-navy dark:text-white">Haseeb Noor<br /><span className="text-sm font-normal text-muted">CEO & Founder, HN Creative</span></p>
             </div>
             <Card className="mt-8 flex flex-col items-start gap-4 p-6 sm:flex-row sm:items-center">
               <BrandIcon slug="youtube" color="FF0000" className="h-10 w-10" />
@@ -275,7 +275,7 @@ export default function Agency() {
       {/* Pricing */}
       <section id="pricing" className="bg-surface py-20 dark:bg-navy-950/40">
         <div className="mx-auto max-w-5xl px-4 sm:px-6">
-          <SectionTitle eyebrow="Agency packages" title="Choose your package" sub="Managed by HN Creative Agency’s in-house team. All prices in PKR, one-time unless stated. For single tasks, browse the marketplace." />
+          <SectionTitle eyebrow="Agency packages" title="Choose your package" sub="Managed by HN Creative’s in-house team. All prices in PKR, one-time unless stated. For single tasks, browse the marketplace." />
           <div className="mt-12 grid gap-5 md:grid-cols-2 lg:grid-cols-4">
             {AGENCY_PLANS.map((pl) => (
               <Card key={pl.id} className={cn('flex flex-col p-6', pl.hot && 'border-brand ring-2 ring-brand')}>

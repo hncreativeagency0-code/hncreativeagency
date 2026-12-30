@@ -129,7 +129,7 @@ export const POSTS: BlogPost[] = [
         'Keep all communication in one place so there is a record if something goes wrong.',
       ] },
       { h: 'If something goes wrong', p: ['Raise the problem early and politely. If there is still no progress, use the platform’s dispute process. On HN Creative, our team reviews the order history and either gets the work completed — sometimes by our own agency team — or refunds you.'] },
-      { h: 'Why we built HN Creative', p: ['HN Creative Agency started as a design and marketing agency in Lahore. We built the marketplace so Pakistani businesses can hire freelancers with local payments, low fees, Urdu support and a simple promise: work done, or your money back.'] },
+      { h: 'Why we built HN Creative', p: ['HN Creative started as a design and marketing agency in Lahore. We built the marketplace so Pakistani businesses can hire freelancers with local payments, low fees, Urdu support and a simple promise: work done, or your money back.'] },
     ],
   },
 ];

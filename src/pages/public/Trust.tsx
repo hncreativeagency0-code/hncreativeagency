@@ -122,7 +122,7 @@ export function Pricing() {
 /* ---------------------------- Money-back guarantee ---------------------------- */
 export function Guarantee() {
   const s = usePublicSettings();
-  useSeo({ title: 'Money-Back Guarantee – Work Done or Your Money Back', description: 'Your payment is held safely until you approve the delivery. If a freelancer doesn’t deliver, HN Creative Agency’s team completes the work or you get a refund.', path: '/guarantee' });
+  useSeo({ title: 'Money-Back Guarantee – Work Done or Your Money Back', description: 'Your payment is held safely until you approve the delivery. If a freelancer doesn’t deliver, HN Creative’s team completes the work or you get a refund.', path: '/guarantee' });
   return (
     <div>
       <Hero icon={RotateCcw} eyebrow="Money-back guarantee" title="Work done — or your money back" urdu="کام پورا یا پیسے واپس"
@@ -148,7 +148,7 @@ export function Guarantee() {
           </Card>
           <Card className="border-brand/40 p-7">
             <h2 className="flex items-center gap-2 font-heading text-xl font-semibold"><Users className="h-5 w-5 text-brand" />Or our agency team finishes it</h2>
-            <p className="mt-4 text-sm text-muted">HN Creative Agency is our full-service agency in Lahore. If a freelancer can’t complete your order, we can offer to have our in-house team finish it at no extra cost — you choose between that and a refund.</p>
+            <p className="mt-4 text-sm text-muted">HN Creative also has its own full-service team in Lahore. If a freelancer can’t complete your order, we can offer to have our in-house team finish it at no extra cost — you choose between that and a refund.</p>
           </Card>
           <Card className="p-7">
             <h2 className="flex items-center gap-2 font-heading text-xl font-semibold"><Clock className="h-5 w-5 text-amber-500" />Late delivery credit</h2>
@@ -192,7 +192,7 @@ export function TrustSafety() {
         <Card className="p-7">
           <h2 className="flex items-center gap-2 font-heading text-xl font-semibold"><Wallet className="h-5 w-5 text-brand" />Payment protection</h2>
           <div className="mt-4 grid gap-4 text-sm text-muted md:grid-cols-3">
-            <p><b className="text-navy dark:text-white">Pay HN Creative, not the freelancer.</b> All payments go to HN Creative Agency’s business accounts shown at checkout — never to a personal number.</p>
+            <p><b className="text-navy dark:text-white">Pay HN Creative, not the freelancer.</b> All payments go to HN Creative’s business accounts shown at checkout — never to a personal number.</p>
             <p><b className="text-navy dark:text-white">Held until approval.</b> The freelancer’s earning is released only after you approve the delivery or the auto-approve period ends.</p>
             <p><b className="text-navy dark:text-white">Every rupee is tracked.</b> Payments, refunds and payouts are recorded in an audit log reviewed by our finance team.</p>
           </div>

@@ -90,7 +90,7 @@ export function BlogPostPage() {
 
 /* ------------------------------- Case studies ------------------------------- */
 export function CaseStudies() {
-  useSeo({ title: 'Case Studies & Portfolio', description: 'Work by HN Creative Agency’s studio team. Detailed case studies are published only with our clients’ permission.', path: '/case-studies' });
+  useSeo({ title: 'Case Studies & Portfolio', description: 'Work by HN Creative’s studio team. Detailed case studies are published only with our clients’ permission.', path: '/case-studies' });
   return (
     <div className="mx-auto max-w-6xl px-4 py-14 sm:px-6">
       <SectionTitle eyebrow="Our work" title="Case studies & portfolio" sub="Real projects, real results — published only with our clients’ written permission." />
@@ -239,7 +239,7 @@ export function ServicePage() {
 
 /* ------------------------------ Managed projects ------------------------------ */
 export function ManagedProjects() {
-  useSeo({ title: 'Managed Projects – HN Creative Runs Your Project End-to-End', description: 'An HN Creative Agency project manager coordinates designers, developers and marketers for you, with a single PKR quote and a quality guarantee.', path: '/managed-projects' });
+  useSeo({ title: 'Managed Projects – HN Creative Runs Your Project End-to-End', description: 'An HN Creative project manager coordinates designers, developers and marketers for you, with a single PKR quote and a quality guarantee.', path: '/managed-projects' });
   return (
     <div>
       <section className="bg-navy text-white dark:bg-navy-950">
@@ -247,7 +247,7 @@ export function ManagedProjects() {
           <div>
             <span className="rounded-full bg-white/10 px-3 py-1 text-xs font-semibold text-brand-200">Managed project</span>
             <h1 className="mt-5 font-heading text-4xl font-bold sm:text-5xl">One project manager. One price. Guaranteed quality.</h1>
-            <p className="mt-5 text-lg text-slate-300">Bigger projects need more than one freelancer. An HN Creative Agency project manager plans the work, picks the right people from our agency team and the marketplace, checks every delivery, and keeps you updated on WhatsApp.</p>
+            <p className="mt-5 text-lg text-slate-300">Bigger projects need more than one freelancer. An HN Creative project manager plans the work, picks the right people from our agency team and the marketplace, checks every delivery, and keeps you updated on WhatsApp.</p>
             <ul className="mt-8 grid gap-3 sm:grid-cols-2">
               {[[ClipboardList, 'Written scope and timeline before you pay'], [Users, 'Designers, developers & marketers coordinated for you'], [MessagesSquare, 'Weekly updates in Urdu or English'], [ShieldCheck, 'Quality checked by HN Creative — or your money back']].map(([I, t]) => {
                 const Icon = I as typeof Users;
@@ -273,7 +273,7 @@ export function ManagedProjects() {
 
 /* ------------------------------- Consultation ------------------------------- */
 export function Consultation() {
-  useSeo({ title: 'Book a Free Consultation', description: 'Book a free 20-minute call with HN Creative Agency to plan your logo, website, social media or ads — in Urdu or English.', path: '/book-consultation' });
+  useSeo({ title: 'Book a Free Consultation', description: 'Book a free 20-minute call with HN Creative to plan your logo, website, social media or ads — in Urdu or English.', path: '/book-consultation' });
   return (
     <div className="mx-auto grid max-w-6xl gap-10 px-4 py-14 sm:px-6 lg:grid-cols-[1fr_1.2fr]">
       <div>

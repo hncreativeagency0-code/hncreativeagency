@@ -279,7 +279,7 @@ const FOOTER_COLS: [string, [string, string][]][] = [
   ['Categories', [['/services/logo-design', 'Logo Design'], ['/services/website-development', 'Website Development'], ['/services/video-editing', 'Video Editing'], ['/services/social-media-marketing', 'Social Media'], ['/services/ads-management', 'Ads Management'], ['/explore?q=Shopify', 'Shopify Stores'], ['/explore?q=voice', 'Voice-over & Audio'], ['/services', 'All services']]],
   ['For Clients', [['/how-it-works', 'How HN Creative works'], ['/explore', 'Explore services'], ['/freelancers', 'Find freelancers'], ['/post-request', 'Post a request'], ['/case-studies', 'Case studies'], ['/guarantee', 'Money-back guarantee']]],
   ['For Freelancers', [['/register?role=freelancer', 'Become a freelancer'], ['/register?role=freelancer', 'Founding Freelancer programme'], ['/jobs', 'Client requests'], ['/trust-safety#verification', 'Get verified'], ['/blog', 'Price guides & blog']]],
-  ['HN Creative Agency', [['/agency', 'Our agency'], ['/agency#pricing', 'Agency packages'], ['/managed-projects', 'Managed projects'], ['/book-consultation', 'Free consultation']]],
+  ['HN Creative', [['/agency', 'Our agency'], ['/agency#pricing', 'Agency packages'], ['/managed-projects', 'Managed projects'], ['/book-consultation', 'Free consultation']]],
   ['Company', [['/about', 'About us'], ['/contact', 'Contact'], ['/help', 'Help center'], ['/trust-safety', 'Trust & safety'], ['/pricing', 'Pricing & fees'], ['/terms', 'Terms of service'], ['/privacy', 'Privacy policy'], ['/refund-policy', 'Refund policy']]],
 ];
 
