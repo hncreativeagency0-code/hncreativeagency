@@ -1,0 +1,39 @@
+name: Clean images
+on:
+  push:
+    branches: [temp-clean]
+permissions:
+  contents: write
+jobs:
+  clean:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - run: |
+          pip install -q opencv-python-headless pillow numpy
+          cat > /tmp/clean.py <<'PY'
+          import cv2, numpy as np
+          from PIL import Image
+          im = Image.open("public/logo.png"); im.crop((0, 0, 1092, im.height)).save("public/logo.png", optimize=True)
+          def wipe(f, x0, y0, x1, y1, q=92):
+              a = cv2.imread(f); m = np.zeros(a.shape[:2], np.uint8); m[y0:y1, x0:x1] = 255
+              cv2.imwrite(f, cv2.inpaint(a, m, 3, cv2.INPAINT_TELEA), [cv2.IMWRITE_JPEG_QUALITY, q])
+          for n, b in {1: (860, 620, 904, 643), 2: (832, 625, 881, 646), 3: (125, 43, 173, 62), 4: (860, 620, 908, 640), 5: (847, 626, 894, 645), 6: (128, 31, 175, 51)}.items():
+              wipe(f"public/project-{n}.jpg", *b)
+          wipe("public/og-image.jpg", 74, 502, 420, 540)
+          s = open("public/sw.js", encoding="utf8").read()
+          s = s.replace("hn-v1", "hn-v2")
+          old = "e.respondWith(caches.match(req).then((hit) => hit || fetch(req).then((res) => {\n      if (res.ok) {"
+          new = "const isPage = (r) => (r.headers.get('content-type') || '').includes('text/html');\n    // While a new version goes live a missing file can answer with the home page: ask again, never store that.\n    e.respondWith(caches.match(req).then((hit) => hit || fetch(req).then((r) => (isPage(r) ? fetch(req.url, { cache: 'reload' }) : r)).then((res) => {\n      if (res.ok && !isPage(res)) {"
+          assert old in s
+          open("public/sw.js", "w", encoding="utf8").write(s.replace(old, new))
+          PY
+          python3 /tmp/clean.py
+          node --check public/sw.js
+          git config user.name "HN Creative"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout -q -b clean-logo-images
+          git commit -qam "Remove AGENCY from logo and portfolio images, fix blank page after updates"
+          git push -q origin clean-logo-images
